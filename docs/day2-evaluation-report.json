@@ -1,0 +1,1757 @@
+{
+  "metrics": {
+    "answerable_questions": 32,
+    "unsupported_questions": 8,
+    "recall_at_3": 0.90625,
+    "mrr_at_3": 0.8020833333333334,
+    "expected_document_accuracy_at_1": 0.9375,
+    "expected_document_accuracy_at_3": 1.0,
+    "provision_accuracy_at_1": 0.71875,
+    "provision_accuracy_at_3": 0.90625,
+    "citation_page_accuracy_at_1": 0.75,
+    "citation_page_accuracy_at_3": 0.9375,
+    "unsupported_top_score_mean": 19.529379470062768,
+    "calibration_only_abstention_threshold": {
+      "threshold": 21.0889474764114,
+      "balanced_accuracy": 0.75,
+      "sensitivity": 0.75,
+      "specificity": 0.75
+    },
+    "threshold_caveat": "Threshold is fitted on this same 40-item gold set; it is a calibration diagnostic, not independent validation."
+  },
+  "questions": [
+    {
+      "id": "DPDP-ACT-01",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 3",
+      "expected_pages": [
+        3,
+        4
+      ],
+      "top_score": 32.11959863179503,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "3",
+          "pdf_pages": [
+            3,
+            4
+          ],
+          "score": 32.11959863179503,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "17",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "score": 28.28948082680686,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "17",
+          "pdf_pages": [
+            11
+          ],
+          "score": 24.09629773635513,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-02",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 4",
+      "expected_pages": [
+        4
+      ],
+      "top_score": 18.82001814930951,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "5",
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "score": 18.82001814930951,
+          "provision_match": false,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "7",
+          "pdf_pages": [
+            6
+          ],
+          "score": 17.870386806752556,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "7",
+          "pdf_pages": [
+            3,
+            4
+          ],
+          "score": 16.049259438031175,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-03",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 5",
+      "expected_pages": [
+        4,
+        5
+      ],
+      "top_score": 19.0603419065281,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "5",
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "score": 19.0603419065281,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 19.045227481675003,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "6",
+          "pdf_pages": [
+            5,
+            6
+          ],
+          "score": 18.892947458247917,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-04",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 6",
+      "expected_pages": [
+        5,
+        6,
+        7
+      ],
+      "top_score": 13.68711594175193,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "6",
+          "pdf_pages": [
+            5,
+            6
+          ],
+          "score": 13.68711594175193,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "23",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 12.371399914129388,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10
+          ],
+          "score": 11.2572561860731,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-05",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 8",
+      "expected_pages": [
+        7,
+        8
+      ],
+      "top_score": 12.893960163700395,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "15",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 12.893960163700395,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "10",
+          "pdf_pages": [
+            8,
+            9
+          ],
+          "score": 12.767727072815642,
+          "provision_match": false,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "13",
+          "pdf_pages": [
+            10
+          ],
+          "score": 12.046805003835626,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-06",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "section 9",
+      "expected_pages": [
+        8
+      ],
+      "top_score": 23.64347148435896,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "23",
+          "pdf_pages": [
+            14
+          ],
+          "score": 23.64347148435896,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 22.915796508789356,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "12",
+          "pdf_pages": [
+            6
+          ],
+          "score": 22.33737773922324,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-07",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "sections 11–14",
+      "expected_pages": [
+        9,
+        10
+      ],
+      "top_score": 21.09505601309463,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "14",
+          "pdf_pages": [
+            6,
+            7
+          ],
+          "score": 21.09505601309463,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "15",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 20.316552224600002,
+          "provision_match": false,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "12",
+          "pdf_pages": [
+            10
+          ],
+          "score": 18.195097038182432,
+          "provision_match": true,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-ACT-08",
+      "answerable": true,
+      "expected_source": "dpdp_act_2023",
+      "expected_provision": "sections 16–17",
+      "expected_pages": [
+        11
+      ],
+      "top_score": 24.314637107559506,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "3",
+          "pdf_pages": [
+            3,
+            4
+          ],
+          "score": 24.314637107559506,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "17",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "score": 23.791197972817862,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "17",
+          "pdf_pages": [
+            11
+          ],
+          "score": 21.182479179652006,
+          "provision_match": true,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-01",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 3",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "top_score": 36.626164166547255,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "3",
+          "pdf_pages": [
+            1,
+            2
+          ],
+          "score": 36.626164166547255,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "6",
+          "pdf_pages": [
+            5
+          ],
+          "score": 22.472184751940503,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "12",
+          "pdf_pages": [
+            11
+          ],
+          "score": 22.067720527842923,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-02",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 4",
+      "expected_pages": [
+        2
+      ],
+      "top_score": 24.22054880352747,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "4",
+          "pdf_pages": [
+            2
+          ],
+          "score": 24.22054880352747,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "23",
+          "pdf_pages": [
+            9,
+            10
+          ],
+          "score": 21.44146032559724,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "2",
+          "pdf_pages": [
+            2
+          ],
+          "score": 19.98162084626767,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-03",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 6",
+      "expected_pages": [
+        3
+      ],
+      "top_score": 25.738142199617652,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "6",
+          "pdf_pages": [
+            3
+          ],
+          "score": 25.738142199617652,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "8",
+          "pdf_pages": [
+            4
+          ],
+          "score": 19.058148603971745,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "8",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "score": 16.393820851587247,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-04",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 7",
+      "expected_pages": [
+        3
+      ],
+      "top_score": 31.613604491042437,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "7",
+          "pdf_pages": [
+            3,
+            4
+          ],
+          "score": 31.613604491042437,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "27",
+          "pdf_pages": [
+            14
+          ],
+          "score": 30.907413271494423,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "8",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "score": 28.532839632912054,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-05",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 8",
+      "expected_pages": [
+        4
+      ],
+      "top_score": 37.81753627452071,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "8",
+          "pdf_pages": [
+            4
+          ],
+          "score": 37.81753627452071,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "8",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "score": 24.821812331364587,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "12",
+          "pdf_pages": [
+            10
+          ],
+          "score": 21.587669332173405,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-06",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 9",
+      "expected_pages": [
+        4
+      ],
+      "top_score": 22.610675380010747,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "9",
+          "pdf_pages": [
+            4
+          ],
+          "score": 22.610675380010747,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "8",
+          "pdf_pages": [
+            8
+          ],
+          "score": 18.548950361117214,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "8",
+          "pdf_pages": [
+            4
+          ],
+          "score": 16.341334786144387,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-07",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 10",
+      "expected_pages": [
+        4,
+        5
+      ],
+      "top_score": 32.3896967156856,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "10",
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "score": 32.3896967156856,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "10",
+          "pdf_pages": [
+            5
+          ],
+          "score": 29.412929208085846,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 28.51256690893255,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "DPDP-RULES-08",
+      "answerable": true,
+      "expected_source": "dpdp_rules_2025",
+      "expected_provision": "rule 11",
+      "expected_pages": [
+        5
+      ],
+      "top_score": 37.415634093531025,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "11",
+          "pdf_pages": [
+            5,
+            6
+          ],
+          "score": 37.415634093531025,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 34.32168978096569,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "2",
+          "pdf_pages": [
+            2
+          ],
+          "score": 29.898288369924632,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-01",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 4",
+      "expected_pages": [
+        9
+      ],
+      "top_score": 23.253511865901988,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "7",
+          "pdf_pages": [
+            10
+          ],
+          "score": 23.253511865901988,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "4",
+          "pdf_pages": [
+            9
+          ],
+          "score": 22.782913308857136,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "13",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "score": 17.178736988317027,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-02",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 43",
+      "expected_pages": [
+        18,
+        19
+      ],
+      "top_score": 29.38396584415016,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "43",
+          "pdf_pages": [
+            19
+          ],
+          "score": 29.38396584415016,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "66F",
+          "pdf_pages": [
+            25
+          ],
+          "score": 24.51198509720742,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "43",
+          "pdf_pages": [
+            18,
+            19
+          ],
+          "score": 22.311596031539693,
+          "provision_match": true,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-03",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 43A in supplied PDF version",
+      "expected_pages": [
+        19,
+        20
+      ],
+      "top_score": 31.557090022426262,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "43A",
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "score": 31.557090022426262,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "2",
+          "pdf_pages": [
+            2,
+            3
+          ],
+          "score": 25.368818707773393,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "6",
+          "pdf_pages": [
+            3
+          ],
+          "score": 21.576906414229377,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-04",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 66C",
+      "expected_pages": [
+        24
+      ],
+      "top_score": 49.46598992432551,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "66C",
+          "pdf_pages": [
+            24
+          ],
+          "score": 49.46598992432551,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "3",
+          "pdf_pages": [
+            8
+          ],
+          "score": 22.97855763963189,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "15",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 17.68844869237393,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-05",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 66D",
+      "expected_pages": [
+        24
+      ],
+      "top_score": 24.88705615451307,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "66D",
+          "pdf_pages": [
+            24
+          ],
+          "score": 24.88705615451307,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 11.359793913249867,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "75",
+          "pdf_pages": [
+            29
+          ],
+          "score": 10.725874506080121,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-06",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 66E",
+      "expected_pages": [
+        24,
+        25
+      ],
+      "top_score": 40.314684202595664,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "66E",
+          "pdf_pages": [
+            24,
+            25
+          ],
+          "score": 40.314684202595664,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "5",
+          "pdf_pages": [
+            8
+          ],
+          "score": 22.252050082223565,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
+          "pdf_pages": [
+            16,
+            17
+          ],
+          "score": 20.95468181126227,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-07",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 69A",
+      "expected_pages": [
+        27
+      ],
+      "top_score": 26.319639519056963,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "69A",
+          "pdf_pages": [
+            27
+          ],
+          "score": 26.319639519056963,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "37",
+          "pdf_pages": [
+            17,
+            18
+          ],
+          "score": 21.167399427557385,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "69",
+          "pdf_pages": [
+            26,
+            27
+          ],
+          "score": 19.092355864693385,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "IT-ACT-08",
+      "answerable": true,
+      "expected_source": "it_act_2000",
+      "expected_provision": "section 79",
+      "expected_pages": [
+        30
+      ],
+      "top_score": 27.2935155300841,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "79",
+          "pdf_pages": [
+            30
+          ],
+          "score": 27.2935155300841,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "score": 18.969855418406354,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 17.5826050835868,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-01",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 3(1)(b)",
+      "expected_pages": [
+        6
+      ],
+      "top_score": 26.197826401944244,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            5
+          ],
+          "score": 26.197826401944244,
+          "provision_match": true,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10
+          ],
+          "score": 25.086568527625996,
+          "provision_match": true,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 25.026574938133635,
+          "provision_match": true,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-02",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 3(1)(c)",
+      "expected_pages": [
+        7
+      ],
+      "top_score": 19.340270923826566,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            7
+          ],
+          "score": 19.340270923826566,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            6,
+            7
+          ],
+          "score": 18.76602140395417,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "5",
+          "pdf_pages": [
+            21
+          ],
+          "score": 16.682596885745873,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-03",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 3(1)(cb)",
+      "expected_pages": [
+        8
+      ],
+      "top_score": 18.63391047591975,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
+          "pdf_pages": [
+            15
+          ],
+          "score": 18.63391047591975,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "score": 16.96189149282859,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 13.94997422069428,
+          "provision_match": true,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-04",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 4A",
+      "expected_pages": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "top_score": 24.89632298687694,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
+          "pdf_pages": [
+            17,
+            18
+          ],
+          "score": 24.89632298687694,
+          "provision_match": false,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "2",
+          "pdf_pages": [
+            2,
+            3
+          ],
+          "score": 20.223576237149416,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4A",
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "score": 18.037301088510652,
+          "provision_match": true,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-05",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 7",
+      "expected_pages": [
+        22
+      ],
+      "top_score": 15.8572298011597,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "7",
+          "pdf_pages": [
+            22
+          ],
+          "score": 15.8572298011597,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "44",
+          "pdf_pages": [
+            20
+          ],
+          "score": 14.969382947028553,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "42",
+          "pdf_pages": [
+            19
+          ],
+          "score": 14.819939256996069,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-06",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 10",
+      "expected_pages": [
+        23
+      ],
+      "top_score": 27.51003782965222,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "10",
+          "pdf_pages": [
+            23,
+            24
+          ],
+          "score": 27.51003782965222,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "11",
+          "pdf_pages": [
+            24
+          ],
+          "score": 23.71186704982688,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "2",
+          "pdf_pages": [
+            2
+          ],
+          "score": 21.480390013578866,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-07",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 11",
+      "expected_pages": [
+        24
+      ],
+      "top_score": 21.0889474764114,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "11",
+          "pdf_pages": [
+            24
+          ],
+          "score": 21.0889474764114,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "2",
+          "pdf_pages": [
+            2
+          ],
+          "score": 18.270726041412054,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "10",
+          "pdf_pages": [
+            23,
+            24
+          ],
+          "score": 17.910514649062815,
+          "provision_match": false,
+          "page_overlap": true
+        }
+      ]
+    },
+    {
+      "id": "IT-RULES-08",
+      "answerable": true,
+      "expected_source": "it_intermediary_rules",
+      "expected_provision": "rule 19",
+      "expected_pages": [
+        29
+      ],
+      "top_score": 12.562317467712667,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "12",
+          "pdf_pages": [
+            24,
+            25
+          ],
+          "score": 12.562317467712667,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "5",
+          "pdf_pages": [
+            21
+          ],
+          "score": 12.46585887693267,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "13",
+          "pdf_pages": [
+            25,
+            26
+          ],
+          "score": 12.383770842368993,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-01",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 17.556742749209448,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 17.556742749209448,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": null,
+          "pdf_pages": [
+            1
+          ],
+          "score": 16.433703951178284,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "23",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "score": 15.06869445331706,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-02",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 25.645904586295437,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "72A",
+          "pdf_pages": [
+            28,
+            29
+          ],
+          "score": 25.645904586295437,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "94",
+          "pdf_pages": [
+            35,
+            36
+          ],
+          "score": 19.900658006765877,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "8",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "score": 19.15974058564656,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-03",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 28.80885568641815,
+      "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "42",
+          "pdf_pages": [
+            19
+          ],
+          "score": 28.80885568641815,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "1",
+          "pdf_pages": [
+            5
+          ],
+          "score": 18.88561141065613,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "1",
+          "pdf_pages": [
+            1,
+            2
+          ],
+          "score": 18.33568095925058,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-04",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 15.405235286408116,
+      "hits": [
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "4",
+          "pdf_pages": [
+            2
+          ],
+          "score": 15.405235286408116,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "17",
+          "pdf_pages": [
+            28
+          ],
+          "score": 13.862882711065312,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "70B",
+          "pdf_pages": [
+            28
+          ],
+          "score": 12.830587849667467,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-05",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 13.732124896876707,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "66E",
+          "pdf_pages": [
+            24,
+            25
+          ],
+          "score": 13.732124896876707,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "28",
+          "pdf_pages": [
+            14,
+            15
+          ],
+          "score": 12.432395224450499,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "score": 12.080441283979813,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-06",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 19.450451130973384,
+      "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            10
+          ],
+          "score": 19.450451130973384,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "43A",
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "score": 16.221919375861532,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "40",
+          "pdf_pages": [
+            18,
+            19
+          ],
+          "score": 14.938825843053738,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-07",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 17.378096536018152,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": null,
+          "pdf_pages": [
+            5
+          ],
+          "score": 17.378096536018152,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "15",
+          "pdf_pages": [
+            27
+          ],
+          "score": 13.60835055569827,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "6",
+          "pdf_pages": [
+            5
+          ],
+          "score": 12.41657450663523,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    },
+    {
+      "id": "UNSUPPORTED-08",
+      "answerable": false,
+      "expected_source": null,
+      "expected_provision": null,
+      "expected_pages": [],
+      "top_score": 18.257624888302754,
+      "hits": [
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "81",
+          "pdf_pages": [
+            31
+          ],
+          "score": 18.257624888302754,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "27",
+          "pdf_pages": [
+            14
+          ],
+          "score": 16.976586094367345,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "42",
+          "pdf_pages": [
+            19
+          ],
+          "score": 14.805571913402286,
+          "provision_match": false,
+          "page_overlap": false
+        }
+      ]
+    }
+  ]
+}

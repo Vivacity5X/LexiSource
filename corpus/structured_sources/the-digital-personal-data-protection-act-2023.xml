@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+  <act name="act">
+    <meta>
+      <identification>
+        <FRBRWork>
+          <FRBRname value="The Digital Personal Data Protection Act"/>
+          <FRBRdate date="2023" name="enactment"/>
+        </FRBRWork>
+      </identification>
+    </meta>
+    <preface>
+      <longTitle><p>The Digital Personal Data Protection Act</p></longTitle>
+      <p>The Digital Personal Data Protection Act, 2023 governs the processing of digital personal data in India, balancing individuals' privacy rights with lawful processing needs. It sets consent and notice requirements, imposes obligations on Data Fiduciaries, grants Data Principals rights of access, correction and erasure, and establishes the Data Protection Board, with penalties up to Rs.250 crore for breaches.</p>
+    </preface>
+    <body>
+      <section eId="sec_1">
+        <num>1</num>
+        <heading>Short title and commencement</heading>
+        <content><p>This Act may be called the Digital Personal Data Protection Act, 2023, and comes into force on such date(s) as the Central Government may, by notification, appoint.</p></content>
+      </section>
+      <section eId="sec_2">
+        <num>2</num>
+        <heading>Definitions</heading>
+        <content><p>Defines the key terms used in the Act, including 'personal data', 'Data Principal', 'Data Fiduciary', 'Data Processor' (clause (k)), 'consent', 'Consent Manager', 'child', 'personal data breach' and the 'Board'.</p></content>
+      </section>
+      <section eId="sec_3">
+        <num>3</num>
+        <heading>Application of Act</heading>
+        <content><p>Applies to the processing of digital personal data within India, and to processing outside India where it is in connection with offering goods or services to Data Principals in India. Excludes personal/domestic processing and personal data made publicly available by the Data Principal or under a legal obligation.</p></content>
+      </section>
+      <section eId="sec_4">
+        <num>4</num>
+        <heading>Grounds for processing personal data</heading>
+        <content><p>A person may process the personal data of a Data Principal only for a lawful purpose for which the Data Principal has given consent, or for certain legitimate uses.</p></content>
+      </section>
+      <section eId="sec_5">
+        <num>5</num>
+        <heading>Notice</heading>
+        <content><p>On or before seeking consent, the Data Fiduciary must give the Data Principal an itemised notice, in clear and plain language, of the personal data and purpose, the manner of exercising rights, and the manner of making a complaint to the Board; available in English or any language in the Eighth Schedule.</p></content>
+      </section>
+      <section eId="sec_6">
+        <num>6</num>
+        <heading>Consent</heading>
+        <content><p>Consent must be free, specific, informed, unconditional and unambiguous with a clear affirmative action, limited to the personal data necessary for the specified purpose; it can be withdrawn as easily as given; and may be given, managed, reviewed or withdrawn through a Consent Manager registered with the Board (sub-sections (7)-(9)).</p></content>
+      </section>
+      <section eId="sec_7">
+        <num>7</num>
+        <heading>Certain legitimate uses</heading>
+        <content><p>Lists legitimate uses for which personal data may be processed without fresh consent - e.g. data voluntarily provided, provision of State subsidies/benefits/services, compliance with law or court order, medical emergency, employment purposes and specified public-interest situations.</p></content>
+      </section>
+      <section eId="sec_8">
+        <num>8</num>
+        <heading>General obligations of Data Fiduciary</heading>
+        <content><p>Sets the baseline duties of every Data Fiduciary: engage a Data Processor only under a valid contract (8(2)); ensure accuracy/completeness where used for a decision or shared (8(3)-(4)); implement reasonable security safeguards (8(5)); intimate a personal data breach to the Board and affected principals (8(6)); erase personal data on withdrawal of consent or when the purpose is served, and cause its processor to erase (8(7)-(8)); publish the business contact of a Data Protection Officer / person able to answer questions (8(9)).</p></content>
+      </section>
+      <section eId="sec_9">
+        <num>9</num>
+        <heading>Processing of personal data of children</heading>
+        <content><p>Before processing a child's personal data (or that of a person with a disability with a guardian), the Data Fiduciary must obtain verifiable consent of the parent/lawful guardian; must not undertake tracking, behavioural monitoring or targeted advertising directed at children, or any processing likely to cause a detrimental effect on a child.</p></content>
+      </section>
+      <section eId="sec_10">
+        <num>10</num>
+        <heading>Additional obligations of Significant Data Fiduciary</heading>
+        <content><p>A Data Fiduciary notified as 'significant' (on volume/sensitivity/risk grounds) must appoint an India-based Data Protection Officer answerable to its Board, appoint an independent data auditor, and undertake periodic Data Protection Impact Assessments, audits and other prescribed measures.</p></content>
+      </section>
+      <section eId="sec_11">
+        <num>11</num>
+        <heading>Right to access information about personal data</heading>
+        <content><p>A Data Principal may obtain from the Data Fiduciary a summary of the personal data being processed, the processing activities, and the identities of other Data Fiduciaries/Processors with whom it has been shared.</p></content>
+      </section>
+      <section eId="sec_12">
+        <num>12</num>
+        <heading>Right to correction and erasure of personal data</heading>
+        <content><p>A Data Principal may request correction, completion, updating and erasure of personal data; the Data Fiduciary must comply unless retention is required by law.</p></content>
+      </section>
+      <section eId="sec_13">
+        <num>13</num>
+        <heading>Right of grievance redressal</heading>
+        <content><p>A Data Principal has the right to a readily available means of grievance redressal provided by the Data Fiduciary or Consent Manager, to be responded to within the prescribed period, before approaching the Board.</p></content>
+      </section>
+      <section eId="sec_14">
+        <num>14</num>
+        <heading>Right to nominate</heading>
+        <content><p>A Data Principal may nominate another individual to exercise their rights in the event of death or incapacity.</p></content>
+      </section>
+      <section eId="sec_15">
+        <num>15</num>
+        <heading>Duties of Data Principal</heading>
+        <content><p>A Data Principal must comply with the law, not impersonate another, not suppress material information, not register a false or frivolous grievance/complaint, and furnish only authentic information.</p></content>
+      </section>
+      <section eId="sec_16">
+        <num>16</num>
+        <heading>Processing of personal data outside India</heading>
+        <content><p>The Central Government may, by notification, restrict the transfer of personal data by a Data Fiduciary to any country or territory outside India.</p></content>
+      </section>
+      <section eId="sec_17">
+        <num>17</num>
+        <heading>Exemptions</heading>
+        <content><p>Provides exemptions from specified provisions - e.g. for enforcement of legal rights, judicial/regulatory functions, prevention/investigation of offences, and processing by notified instrumentalities of the State in the interests of sovereignty, security, public order, etc.</p></content>
+      </section>
+      <section eId="sec_18">
+        <num>18</num>
+        <heading>Establishment of Board</heading>
+        <content><p>The Central Government shall establish the Data Protection Board of India.</p></content>
+      </section>
+      <section eId="sec_19">
+        <num>19</num>
+        <heading>Composition and qualifications for appointment of Chairperson and Members</heading>
+        <content><p>Provides for the composition of the Board and the qualifications for appointment of its Chairperson and Members.</p></content>
+      </section>
+      <section eId="sec_20">
+        <num>20</num>
+        <heading>Salary, allowances payable to and term of office</heading>
+        <content><p>Provides for the salary, allowances and term of office of the Chairperson and Members.</p></content>
+      </section>
+      <section eId="sec_21">
+        <num>21</num>
+        <heading>Disqualifications for appointment and continuation as Chairperson and Members of Board</heading>
+        <content><p>Sets out the disqualifications for appointment and for continuation as Chairperson or Member.</p></content>
+      </section>
+      <section eId="sec_22">
+        <num>22</num>
+        <heading>Resignation by Members and filling of vacancy</heading>
+        <content><p>Provides for resignation by Members and the filling of vacancies.</p></content>
+      </section>
+      <section eId="sec_23">
+        <num>23</num>
+        <heading>Proceedings of Board</heading>
+        <content><p>Provides for the conduct and authentication of the proceedings of the Board.</p></content>
+      </section>
+      <section eId="sec_24">
+        <num>24</num>
+        <heading>Officers and employees of Board</heading>
+        <content><p>Provides for the officers and employees of the Board.</p></content>
+      </section>
+      <section eId="sec_25">
+        <num>25</num>
+        <heading>Members and officers to be public servants</heading>
+        <content><p>Members and officers of the Board are deemed public servants.</p></content>
+      </section>
+      <section eId="sec_26">
+        <num>26</num>
+        <heading>Powers of Chairperson</heading>
+        <content><p>Provides for the powers of the Chairperson over the general superintendence and management of the Board.</p></content>
+      </section>
+      <section eId="sec_27">
+        <num>27</num>
+        <heading>Powers and functions of Board</heading>
+        <content><p>The Board may, on a complaint or breach intimation or government reference, inquire into a personal data breach or non-compliance, direct urgent remedial or mitigation measures, and impose penalties under the Act.</p></content>
+      </section>
+      <section eId="sec_28">
+        <num>28</num>
+        <heading>Procedure to be followed by Board</heading>
+        <content><p>The Board functions as a digital office and follows the principles of natural justice; it has the powers of a civil court for specified matters.</p></content>
+      </section>
+      <section eId="sec_29">
+        <num>29</num>
+        <heading>Appeal to Appellate Tribunal</heading>
+        <content><p>An appeal against an order of the Board lies to the Appellate Tribunal (the Telecom Disputes Settlement and Appellate Tribunal - TDSAT).</p></content>
+      </section>
+      <section eId="sec_30">
+        <num>30</num>
+        <heading>Orders passed by Appellate Tribunal to be executable as decree</heading>
+        <content><p>Orders of the Appellate Tribunal are executable as a decree of a civil court.</p></content>
+      </section>
+      <section eId="sec_31">
+        <num>31</num>
+        <heading>Alternate dispute resolution</heading>
+        <content><p>The Board may direct the parties to attempt resolution of a complaint through mediation or other alternate dispute resolution.</p></content>
+      </section>
+      <section eId="sec_32">
+        <num>32</num>
+        <heading>Voluntary undertaking</heading>
+        <content><p>The Board may accept a voluntary undertaking from any person in respect of any matter related to compliance; acceptance bars further proceedings on that matter, and breach of the undertaking is punishable as a breach of the Act.</p></content>
+      </section>
+      <section eId="sec_33">
+        <num>33</num>
+        <heading>Penalties</heading>
+        <content><p>The Board may impose monetary penalties, as set out in the Schedule, after an inquiry, having regard to the nature, gravity and duration of the breach.</p></content>
+      </section>
+      <section eId="sec_34">
+        <num>34</num>
+        <heading>Crediting sums realised by way of penalties to Consolidated Fund of India</heading>
+        <content><p>Sums realised as penalties are credited to the Consolidated Fund of India.</p></content>
+      </section>
+      <section eId="sec_35">
+        <num>35</num>
+        <heading>Protection of action taken in good faith</heading>
+        <content><p>Protects the Central Government, the Board, its Chairperson, Members, officers and employees for acts done in good faith.</p></content>
+      </section>
+      <section eId="sec_36">
+        <num>36</num>
+        <heading>Power to call for information</heading>
+        <content><p>Empowers the Central Government/Board to call for information from a Data Fiduciary or intermediary.</p></content>
+      </section>
+      <section eId="sec_37">
+        <num>37</num>
+        <heading>Power of Central Government to issue directions</heading>
+        <content><p>Empowers the Central Government to issue directions, including to block information in the interest of the general public on a reference from the Board.</p></content>
+      </section>
+      <section eId="sec_38">
+        <num>38</num>
+        <heading>Consistency with other laws</heading>
+        <content><p>The Act has effect in addition to and not in derogation of other laws; in case of conflict on data protection, this Act generally prevails.</p></content>
+      </section>
+      <section eId="sec_39">
+        <num>39</num>
+        <heading>Bar of jurisdiction</heading>
+        <content><p>No civil court has jurisdiction over any matter which the Board or the Appellate Tribunal is empowered to determine.</p></content>
+      </section>
+      <section eId="sec_40">
+        <num>40</num>
+        <heading>Power to make rules</heading>
+        <content><p>Empowers the Central Government to make rules to carry out the provisions of the Act (the Digital Personal Data Protection Rules, 2025 are made under this section).</p></content>
+      </section>
+      <section eId="sec_41">
+        <num>41</num>
+        <heading>Laying of rules and certain notifications</heading>
+        <content><p>Rules and certain notifications must be laid before each House of Parliament.</p></content>
+      </section>
+      <section eId="sec_42">
+        <num>42</num>
+        <heading>Power to amend Schedule</heading>
+        <content><p>Empowers the Central Government to amend the Schedule (penalty amounts), subject to a cap.</p></content>
+      </section>
+      <section eId="sec_43">
+        <num>43</num>
+        <heading>Power to remove difficulties</heading>
+        <content><p>Empowers the Central Government to issue orders to remove difficulties in giving effect to the Act, within a limited period.</p></content>
+      </section>
+      <section eId="sec_44">
+        <num>44</num>
+        <heading>Amendments to certain Acts</heading>
+        <content><p>Makes consequential amendments to other Acts - it omits Section 43A of the Information Technology Act, 2000, and amends the Telecom Regulatory Authority of India Act, 1997 and Section 8(1)(j) of the Right to Information Act, 2005.</p></content>
+      </section>
+      <hcontainer name="penalties">
+        <heading>Penalties</heading>
+        <penalty>
+          <offence>Failure of a Data Fiduciary to take reasonable security safeguards to prevent a personal data breach (Section 8(5))</offence>
+          <consequence>250.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to give the Board or affected Data Principals intimation of a personal data breach (Section 8(6))</offence>
+          <consequence>200.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Non-compliance with the additional obligations for processing children's personal data (Section 9)</offence>
+          <consequence>200.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Non-compliance with the additional obligations of a Significant Data Fiduciary (Section 10)</offence>
+          <consequence>150.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Breach of the duties of a Data Principal (Section 15)</offence>
+          <consequence>0.001 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Breach of any other provision of the Act or the Rules (residuary), or breach of a term of an accepted voluntary undertaking (Section 32)</offence>
+          <consequence>50.0 crore</consequence>
+        </penalty>
+      </hcontainer>
+    </body>
+  </act>
+</akomaNtoso>

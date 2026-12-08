@@ -1,0 +1,51 @@
+{
+  "dataset_version": "1.0",
+  "citation_page_basis": "one-based physical PDF pages",
+  "notes": "Expected provisions and page numbers were checked against extracted text from the specified original PDF. XML summaries are not used as expected answers. Unsupported items intentionally have no expected source, provision, or page.",
+  "questions": [
+    {"id":"DPDP-ACT-01","question":"When does the DPDP Act apply to digital personal data processed outside India, and what processing is excluded?","expected_source":"dpdp_act_2023","expected_provision":"section 3","expected_pages":[3,4],"answerable":true},
+    {"id":"DPDP-ACT-02","question":"What grounds allow a person to lawfully process a Data Principal's personal data?","expected_source":"dpdp_act_2023","expected_provision":"section 4","expected_pages":[4],"answerable":true},
+    {"id":"DPDP-ACT-03","question":"What information should a Data Fiduciary provide before asking someone to consent to processing?","expected_source":"dpdp_act_2023","expected_provision":"section 5","expected_pages":[4,5],"answerable":true},
+    {"id":"DPDP-ACT-04","question":"What qualities must consent have, and how easily should withdrawal be possible?","expected_source":"dpdp_act_2023","expected_provision":"section 6","expected_pages":[5,6,7],"answerable":true},
+    {"id":"DPDP-ACT-05","question":"What general duties do Data Fiduciaries have regarding processors, security, breaches, and erasure?","expected_source":"dpdp_act_2023","expected_provision":"section 8","expected_pages":[7,8],"answerable":true},
+    {"id":"DPDP-ACT-06","question":"What safeguards are required before processing a child's personal data, and which child-directed practices are restricted?","expected_source":"dpdp_act_2023","expected_provision":"section 9","expected_pages":[8],"answerable":true},
+    {"id":"DPDP-ACT-07","question":"What rights can Data Principals exercise concerning access, correction or erasure, grievances, and nomination?","expected_source":"dpdp_act_2023","expected_provision":"sections 11–14","expected_pages":[9,10],"answerable":true},
+    {"id":"DPDP-ACT-08","question":"How does the Act treat transfers of personal data outside India and situations where its provisions do not apply?","expected_source":"dpdp_act_2023","expected_provision":"sections 16–17","expected_pages":[11],"answerable":true},
+
+    {"id":"DPDP-RULES-01","question":"How must a notice be presented and what should it say so a person can give specific and informed consent?","expected_source":"dpdp_rules_2025","expected_provision":"rule 3","expected_pages":[1,2],"answerable":true},
+    {"id":"DPDP-RULES-02","question":"What process applies when a person seeks registration to manage consent on behalf of Data Principals?","expected_source":"dpdp_rules_2025","expected_provision":"rule 4","expected_pages":[2],"answerable":true},
+    {"id":"DPDP-RULES-03","question":"Which minimum security measures and log-retention period apply to personal data safeguards?","expected_source":"dpdp_rules_2025","expected_provision":"rule 6","expected_pages":[3],"answerable":true},
+    {"id":"DPDP-RULES-04","question":"What should a Data Fiduciary tell affected people and the Board after learning of a personal data breach?","expected_source":"dpdp_rules_2025","expected_provision":"rule 7","expected_pages":[3],"answerable":true},
+    {"id":"DPDP-RULES-05","question":"When should a Data Fiduciary erase data after its purpose is completed, and how long must processing logs be retained?","expected_source":"dpdp_rules_2025","expected_provision":"rule 8","expected_pages":[4],"answerable":true},
+    {"id":"DPDP-RULES-06","question":"What contact details must Data Fiduciaries publish so people can ask about processing of their data?","expected_source":"dpdp_rules_2025","expected_provision":"rule 9","expected_pages":[4],"answerable":true},
+    {"id":"DPDP-RULES-07","question":"How should a Data Fiduciary verify that an adult giving consent for a child's data is the child's parent?","expected_source":"dpdp_rules_2025","expected_provision":"rule 10","expected_pages":[4,5],"answerable":true},
+    {"id":"DPDP-RULES-08","question":"How should a Data Fiduciary verify that a guardian has authority to consent for a person with disability?","expected_source":"dpdp_rules_2025","expected_provision":"rule 11","expected_pages":[5],"answerable":true},
+
+    {"id":"IT-ACT-01","question":"When can an electronic record satisfy a legal requirement that information be in writing?","expected_source":"it_act_2000","expected_provision":"section 4","expected_pages":[9],"answerable":true},
+    {"id":"IT-ACT-02","question":"What actions can make a person liable to compensate someone for damage to a computer resource or its data?","expected_source":"it_act_2000","expected_provision":"section 43","expected_pages":[18,19],"answerable":true},
+    {"id":"IT-ACT-03","question":"What does the supplied IT Act PDF say about a company that negligently fails to protect sensitive personal data and causes loss?","expected_source":"it_act_2000","expected_provision":"section 43A in supplied PDF version","expected_pages":[19,20],"answerable":true},
+    {"id":"IT-ACT-04","question":"What use of another person's electronic signature, password, or unique identification feature is treated as identity theft?","expected_source":"it_act_2000","expected_provision":"section 66C","expected_pages":[24],"answerable":true},
+    {"id":"IT-ACT-05","question":"What computer-based conduct amounts to cheating by personation?","expected_source":"it_act_2000","expected_provision":"section 66D","expected_pages":[24],"answerable":true},
+    {"id":"IT-ACT-06","question":"What privacy violation involving the image of a person's private area is addressed by the IT Act?","expected_source":"it_act_2000","expected_provision":"section 66E","expected_pages":[24,25],"answerable":true},
+    {"id":"IT-ACT-07","question":"For what public-interest grounds may the Central Government order information to be blocked?","expected_source":"it_act_2000","expected_provision":"section 69A","expected_pages":[27],"answerable":true},
+    {"id":"IT-ACT-08","question":"When may an intermediary avoid liability for third-party information, and what conduct can remove that protection?","expected_source":"it_act_2000","expected_provision":"section 79","expected_pages":[30],"answerable":true},
+
+    {"id":"IT-RULES-01","question":"How must an intermediary communicate its terms, privacy policy, and user agreement to users?","expected_source":"it_intermediary_rules","expected_provision":"rule 3(1)(b)","expected_pages":[6],"answerable":true},
+    {"id":"IT-RULES-02","question":"How often must an intermediary remind users about its terms and the consequences of non-compliance?","expected_source":"it_intermediary_rules","expected_provision":"rule 3(1)(c)","expected_pages":[7],"answerable":true},
+    {"id":"IT-RULES-03","question":"What response is required when an intermediary becomes aware of certain violating synthetic media?","expected_source":"it_intermediary_rules","expected_provision":"rule 3(1)(cb)","expected_pages":[8],"answerable":true},
+    {"id":"IT-RULES-04","question":"What verification process applies before an intermediary makes an online game available to users?","expected_source":"it_intermediary_rules","expected_provision":"rule 4A","expected_pages":[18,19,20,21],"answerable":true},
+    {"id":"IT-RULES-05","question":"What can happen to an intermediary's safe-harbour protection if it fails to follow the intermediary rules?","expected_source":"it_intermediary_rules","expected_provision":"rule 7","expected_pages":[22],"answerable":true},
+    {"id":"IT-RULES-06","question":"What are the acknowledgement and decision deadlines for a grievance about a publisher's content?","expected_source":"it_intermediary_rules","expected_provision":"rule 10","expected_pages":[23],"answerable":true},
+    {"id":"IT-RULES-07","question":"What grievance redressal arrangements must a publisher make available to users?","expected_source":"it_intermediary_rules","expected_provision":"rule 11","expected_pages":[24],"answerable":true},
+    {"id":"IT-RULES-08","question":"How often must publishers make information about grievances and their disposition public?","expected_source":"it_intermediary_rules","expected_provision":"rule 19","expected_pages":[29],"answerable":true},
+
+    {"id":"UNSUPPORTED-01","question":"What lawful bases for processing personal data does the EU GDPR recognize?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-02","question":"What remedies does the Indian Contract Act provide for breach of a commercial contract?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-03","question":"On what exact date did the Central Government bring the DPDP Act into force by notification?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-04","question":"What deadline do CERT-In directions set for reporting a cybersecurity incident?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-05","question":"What are the current Indian Supreme Court's reasons for holding IT Act section 66A unconstitutional?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-06","question":"Which types of sensitive personal data are prescribed under the 2011 SPDI Rules?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-07","question":"Does the United States currently appear on an approved country list for DPDP Act data transfers?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false},
+    {"id":"UNSUPPORTED-08","question":"What penalty does the Copyright Act impose for online copyright infringement?","expected_source":null,"expected_provision":null,"expected_pages":[],"answerable":false}
+  ]
+}

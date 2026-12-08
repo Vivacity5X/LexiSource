@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+  <act name="act">
+    <meta>
+      <identification>
+        <FRBRWork>
+          <FRBRname value="The Information Technology Act"/>
+          <FRBRdate date="2000" name="enactment"/>
+        </FRBRWork>
+      </identification>
+    </meta>
+    <preface>
+      <longTitle><p>The Information Technology Act</p></longTitle>
+      <p>The Information Technology Act, 2000 is India's primary cyber law. It gives legal recognition to electronic records, e-signatures, and e-governance, regulates Certifying Authorities and intermediaries, and defines cyber offences and their penalties.</p>
+    </preface>
+    <body>
+      <section eId="sec_1">
+        <num>1</num>
+        <heading>Short title, extent, commencement and application</heading>
+        <content><p>Short title, extent, commencement and application of the IT Act, 2000.</p></content>
+      </section>
+      <section eId="sec_2">
+        <num>2</num>
+        <heading>Definitions</heading>
+        <content><p>Definitions - including 'intermediary' (2(1)(w)), 'computer resource', 'cyber cafe' (2(1)(na)), 'electronic record', 'information' and 'digital/electronic signature'.</p></content>
+      </section>
+      <section eId="sec_3">
+        <num>3</num>
+        <heading>Authentication of electronic records</heading>
+        <content><p>Authentication of an electronic record by affixing a digital signature.</p></content>
+      </section>
+      <section eId="sec_3a">
+        <num>3A</num>
+        <heading>Electronic signature</heading>
+        <content><p>Electronic signature - authentication by an electronic technique specified in the Second Schedule.</p></content>
+      </section>
+      <section eId="sec_4">
+        <num>4</num>
+        <heading>Legal recognition of electronic records</heading>
+        <content><p>Legal recognition of electronic records.</p></content>
+      </section>
+      <section eId="sec_5">
+        <num>5</num>
+        <heading>Legal recognition of electronic signatures</heading>
+        <content><p>Legal recognition of electronic signatures.</p></content>
+      </section>
+      <section eId="sec_6">
+        <num>6</num>
+        <heading>Use of electronic records and electronic signatures in Government and its agencies</heading>
+        <content><p>Use of electronic records and electronic signatures in Government and its agencies.</p></content>
+      </section>
+      <section eId="sec_6a">
+        <num>6A</num>
+        <heading>Delivery of services by service provider</heading>
+        <content><p>Delivery of services by a service provider (authorised to set up, maintain and upgrade the computerised facility).</p></content>
+      </section>
+      <section eId="sec_7">
+        <num>7</num>
+        <heading>Retention of electronic records</heading>
+        <content><p>Retention of electronic records.</p></content>
+      </section>
+      <section eId="sec_7a">
+        <num>7A</num>
+        <heading>Audit of documents, etc., maintained in electronic form</heading>
+        <content><p>Audit of documents maintained in electronic form.</p></content>
+      </section>
+      <section eId="sec_8">
+        <num>8</num>
+        <heading>Publication of rule, regulation, etc., in Electronic Gazette</heading>
+        <content><p>Publication of rule, regulation, etc., in the Electronic Gazette.</p></content>
+      </section>
+      <section eId="sec_9">
+        <num>9</num>
+        <heading>Sections 6, 7 and 8 not to confer right to insist document should be accepted in electronic form</heading>
+        <content><p>Sections 6, 7 and 8 do not confer a right to insist that a document be accepted in electronic form.</p></content>
+      </section>
+      <section eId="sec_10">
+        <num>10</num>
+        <heading>Power to make rules by Central Government in respect of electronic signature</heading>
+        <content><p>Power of the Central Government to make rules in respect of electronic signature.</p></content>
+      </section>
+      <section eId="sec_10a">
+        <num>10A</num>
+        <heading>Validity of contracts formed through electronic means</heading>
+        <content><p>Validity of contracts formed through electronic means.</p></content>
+      </section>
+      <section eId="sec_11">
+        <num>11</num>
+        <heading>Attribution of electronic records</heading>
+        <content><p>Provides for attribution of electronic records.</p></content>
+      </section>
+      <section eId="sec_12">
+        <num>12</num>
+        <heading>Acknowledgment of receipt</heading>
+        <content><p>Provides for acknowledgment of receipt.</p></content>
+      </section>
+      <section eId="sec_13">
+        <num>13</num>
+        <heading>Time and place of despatch and receipt of electronic record</heading>
+        <content><p>Provides for time and place of despatch and receipt of electronic record.</p></content>
+      </section>
+      <section eId="sec_14">
+        <num>14</num>
+        <heading>Secure electronic record</heading>
+        <content><p>Secure electronic record.</p></content>
+      </section>
+      <section eId="sec_15">
+        <num>15</num>
+        <heading>Secure electronic signature</heading>
+        <content><p>Secure electronic signature.</p></content>
+      </section>
+      <section eId="sec_16">
+        <num>16</num>
+        <heading>Security procedures and practices</heading>
+        <content><p>Security procedures and practices (prescribed by the Central Government).</p></content>
+      </section>
+      <section eId="sec_17">
+        <num>17</num>
+        <heading>Appointment of Controller and other officers</heading>
+        <content><p>Appointment of the Controller of Certifying Authorities and other officers.</p></content>
+      </section>
+      <section eId="sec_18">
+        <num>18</num>
+        <heading>Functions of Controller</heading>
+        <content><p>Functions of the Controller.</p></content>
+      </section>
+      <section eId="sec_19">
+        <num>19</num>
+        <heading>Recognition of foreign Certifying Authorities</heading>
+        <content><p>Recognition of foreign Certifying Authorities.</p></content>
+      </section>
+      <section eId="sec_20">
+        <num>20</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted by the IT (Amendment) Act, 2008.] The legal team notes that reliance on Section 20 is incorrect as it has been omitted.</p></content>
+      </section>
+      <section eId="sec_21">
+        <num>21</num>
+        <heading>Licence to issue electronic signature Certificates</heading>
+        <content><p>Licence to issue electronic signature Certificates.</p></content>
+      </section>
+      <section eId="sec_22">
+        <num>22</num>
+        <heading>Application for licence</heading>
+        <content><p>Application for licence.</p></content>
+      </section>
+      <section eId="sec_23">
+        <num>23</num>
+        <heading>Renewal of licence</heading>
+        <content><p>Renewal of licence.</p></content>
+      </section>
+      <section eId="sec_24">
+        <num>24</num>
+        <heading>Procedure for grant or rejection of licence</heading>
+        <content><p>Procedure for grant or rejection of licence.</p></content>
+      </section>
+      <section eId="sec_25">
+        <num>25</num>
+        <heading>Suspension of licence</heading>
+        <content><p>Suspension of licence.</p></content>
+      </section>
+      <section eId="sec_26">
+        <num>26</num>
+        <heading>Notice of suspension or revocation of licence</heading>
+        <content><p>Notice of suspension or revocation of licence.</p></content>
+      </section>
+      <section eId="sec_27">
+        <num>27</num>
+        <heading>Power to delegate</heading>
+        <content><p>Power to delegate.</p></content>
+      </section>
+      <section eId="sec_28">
+        <num>28</num>
+        <heading>Power to investigate contraventions</heading>
+        <content><p>Power of the Controller to investigate contraventions.</p></content>
+      </section>
+      <section eId="sec_29">
+        <num>29</num>
+        <heading>Access to computers and data</heading>
+        <content><p>Access to computers and data.</p></content>
+      </section>
+      <section eId="sec_30">
+        <num>30</num>
+        <heading>Certifying Authority to follow certain procedures</heading>
+        <content><p>Certifying Authority to follow certain procedures.</p></content>
+      </section>
+      <section eId="sec_31">
+        <num>31</num>
+        <heading>Certifying Authority to ensure compliance of the Act, etc.</heading>
+        <content><p>Certifying Authority to ensure compliance with the Act.</p></content>
+      </section>
+      <section eId="sec_32">
+        <num>32</num>
+        <heading>Display of licence</heading>
+        <content><p>Display of licence.</p></content>
+      </section>
+      <section eId="sec_33">
+        <num>33</num>
+        <heading>Surrender of licence</heading>
+        <content><p>Surrender of licence.</p></content>
+      </section>
+      <section eId="sec_34">
+        <num>34</num>
+        <heading>Disclosure</heading>
+        <content><p>Disclosure by the Certifying Authority.</p></content>
+      </section>
+      <section eId="sec_35">
+        <num>35</num>
+        <heading>Certifying authority to issue electronic signature Certificate</heading>
+        <content><p>Certifying authority to issue electronic signature Certificate.</p></content>
+      </section>
+      <section eId="sec_36">
+        <num>36</num>
+        <heading>Representations upon issuance of Digital signature Certificate</heading>
+        <content><p>Representations upon issuance of a Digital Signature Certificate.</p></content>
+      </section>
+      <section eId="sec_37">
+        <num>37</num>
+        <heading>Suspension of Digital Signature Certificate</heading>
+        <content><p>Suspension of a Digital Signature Certificate.</p></content>
+      </section>
+      <section eId="sec_38">
+        <num>38</num>
+        <heading>Revocation of Digital Signature Certificate</heading>
+        <content><p>Revocation of a Digital Signature Certificate.</p></content>
+      </section>
+      <section eId="sec_39">
+        <num>39</num>
+        <heading>Notice of suspension or revocation</heading>
+        <content><p>Notice of suspension or revocation.</p></content>
+      </section>
+      <section eId="sec_40">
+        <num>40</num>
+        <heading>Generating key pair</heading>
+        <content><p>Generating key pair (duty of subscriber).</p></content>
+      </section>
+      <section eId="sec_40a">
+        <num>40A</num>
+        <heading>Duties of subscriber of Electronic Signature Certificate</heading>
+        <content><p>Duties of a subscriber of an Electronic Signature Certificate.</p></content>
+      </section>
+      <section eId="sec_41">
+        <num>41</num>
+        <heading>Acceptance of Digital Signature Certificate</heading>
+        <content><p>Acceptance of a Digital Signature Certificate.</p></content>
+      </section>
+      <section eId="sec_42">
+        <num>42</num>
+        <heading>Control of private key</heading>
+        <content><p>Control of the private key by the subscriber.</p></content>
+      </section>
+      <section eId="sec_43">
+        <num>43</num>
+        <heading>Penalty and compensation for damage to computer, computer system, etc.</heading>
+        <content><p>Penalty and compensation for damage to a computer, computer system, etc. (civil liability).</p></content>
+      </section>
+      <section eId="sec_43a">
+        <num>43A</num>
+        <heading>Compensation for failure to protect data</heading>
+        <content><p>[Omitted by the DPDP Act, 2023 (s.44).] Formerly: compensation for a body corporate's failure to protect sensitive personal data. Data-protection compensation is now governed by the DPDP Act, 2023.</p></content>
+      </section>
+      <section eId="sec_44">
+        <num>44</num>
+        <heading>Penalty for failure to furnish information, return, etc.</heading>
+        <content><p>Penalty for failure to furnish information, return, etc.</p></content>
+      </section>
+      <section eId="sec_45">
+        <num>45</num>
+        <heading>Residuary penalty</heading>
+        <content><p>Residuary penalty.</p></content>
+      </section>
+      <section eId="sec_46">
+        <num>46</num>
+        <heading>Power to adjudicate</heading>
+        <content><p>Power to adjudicate (Adjudicating Officer).</p></content>
+      </section>
+      <section eId="sec_47">
+        <num>47</num>
+        <heading>Factors to be taken into account by the adjudicating officer</heading>
+        <content><p>Factors to be taken into account by the Adjudicating Officer.</p></content>
+      </section>
+      <section eId="sec_48">
+        <num>48</num>
+        <heading>Appellate Tribunal</heading>
+        <content><p>Appellate Tribunal (the Cyber Appellate Tribunal was merged into the TDSAT by the Finance Act, 2017).</p></content>
+      </section>
+      <section eId="sec_49">
+        <num>49</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_50">
+        <num>50</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_51">
+        <num>51</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_52">
+        <num>52</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_52a">
+        <num>52A</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_52b">
+        <num>52B</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_52c">
+        <num>52C</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_52d">
+        <num>52D</num>
+        <heading>Decision by majority</heading>
+        <content><p>Provides for decision by majority.</p></content>
+      </section>
+      <section eId="sec_53">
+        <num>53</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_54">
+        <num>54</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_55">
+        <num>55</num>
+        <heading>Orders constituting Appellate Tribunal to be final and not to invalidate its proceedings</heading>
+        <content><p>Provides for orders constituting appellate tribunal to be final and not to invalidate its proceedings.</p></content>
+      </section>
+      <section eId="sec_56">
+        <num>56</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_57">
+        <num>57</num>
+        <heading>Appeal to Appellate Tribunal</heading>
+        <content><p>Appeal to the Appellate Tribunal.</p></content>
+      </section>
+      <section eId="sec_58">
+        <num>58</num>
+        <heading>Procedure and powers of the Appellate Tribunal</heading>
+        <content><p>Procedure and powers of the Appellate Tribunal.</p></content>
+      </section>
+      <section eId="sec_59">
+        <num>59</num>
+        <heading>Right to legal representation</heading>
+        <content><p>Provides for right to legal representation.</p></content>
+      </section>
+      <section eId="sec_60">
+        <num>60</num>
+        <heading>Limitation</heading>
+        <content><p>Provides for limitation.</p></content>
+      </section>
+      <section eId="sec_61">
+        <num>61</num>
+        <heading>Civil court not to have jurisdiction</heading>
+        <content><p>Provides for civil court not to have jurisdiction.</p></content>
+      </section>
+      <section eId="sec_62">
+        <num>62</num>
+        <heading>Appeal to High Court</heading>
+        <content><p>Provides for appeal to high court.</p></content>
+      </section>
+      <section eId="sec_63">
+        <num>63</num>
+        <heading>Compounding of contraventions</heading>
+        <content><p>Provides for compounding of contraventions.</p></content>
+      </section>
+      <section eId="sec_64">
+        <num>64</num>
+        <heading>Recovery of penalty or compensation</heading>
+        <content><p>Provides for recovery of penalty or compensation.</p></content>
+      </section>
+      <section eId="sec_65">
+        <num>65</num>
+        <heading>Tampering with computer source documents</heading>
+        <content><p>Tampering with computer source documents (up to 3 years or fine up to Rs.2 lakh).</p></content>
+      </section>
+      <section eId="sec_66">
+        <num>66</num>
+        <heading>Computer related offences</heading>
+        <content><p>Computer related offences (up to 3 years or fine up to Rs.5 lakh).</p></content>
+      </section>
+      <section eId="sec_66a">
+        <num>66A</num>
+        <heading>Punishment for sending offensive messages through communication service, etc.</heading>
+        <content><p>[Struck down.] Sending offensive messages - declared unconstitutional in Shreya Singhal v. Union of India (2015) and unenforceable.</p></content>
+      </section>
+      <section eId="sec_66b">
+        <num>66B</num>
+        <heading>Punishment for dishonestly receiving stolen computer resource or communication device</heading>
+        <content><p>Dishonestly receiving a stolen computer resource or communication device.</p></content>
+      </section>
+      <section eId="sec_66c">
+        <num>66C</num>
+        <heading>Punishment for identity theft</heading>
+        <content><p>Identity theft.</p></content>
+      </section>
+      <section eId="sec_66d">
+        <num>66D</num>
+        <heading>Punishment for cheating by personation by using computer resource</heading>
+        <content><p>Cheating by personation by using a computer resource.</p></content>
+      </section>
+      <section eId="sec_66e">
+        <num>66E</num>
+        <heading>Punishment for violation of privacy</heading>
+        <content><p>Violation of privacy.</p></content>
+      </section>
+      <section eId="sec_66f">
+        <num>66F</num>
+        <heading>Punishment for cyber terrorism</heading>
+        <content><p>Cyber terrorism (may extend to imprisonment for life).</p></content>
+      </section>
+      <section eId="sec_67">
+        <num>67</num>
+        <heading>Punishment for publishing or transmitting obscene material in electronic form</heading>
+        <content><p>Publishing/transmitting obscene material in electronic form.</p></content>
+      </section>
+      <section eId="sec_67a">
+        <num>67A</num>
+        <heading>Punishment for publishing or transmitting of material containing sexually explicit act, etc., in electronic form</heading>
+        <content><p>Sexually explicit material.</p></content>
+      </section>
+      <section eId="sec_67b">
+        <num>67B</num>
+        <heading>Punishment for publishing or transmitting of material depicting children in sexually explicit act, etc., in electronic form</heading>
+        <content><p>Child sexually abusive material.</p></content>
+      </section>
+      <section eId="sec_67c">
+        <num>67C</num>
+        <heading>Preservation and retention of information by intermediaries</heading>
+        <content><p>Preservation and retention of information by intermediaries (up to 3 years and fine).</p></content>
+      </section>
+      <section eId="sec_68">
+        <num>68</num>
+        <heading>Power of Controller to give directions</heading>
+        <content><p>Power of the Controller to give directions (non-compliance up to 2 years or Rs.1 lakh).</p></content>
+      </section>
+      <section eId="sec_69">
+        <num>69</num>
+        <heading>Power to issue directions for interception or monitoring or decryption of any information through any computer resource</heading>
+        <content><p>Power to issue directions for interception, monitoring or decryption of information (failure to assist up to 7 years and fine).</p></content>
+      </section>
+      <section eId="sec_69a">
+        <num>69A</num>
+        <heading>Power to issue directions for blocking for public access of any information through any computer resource</heading>
+        <content><p>Power to issue directions for blocking public access to information (failure to comply up to 7 years and fine).</p></content>
+      </section>
+      <section eId="sec_69b">
+        <num>69B</num>
+        <heading>Power to authorise to monitor and collect traffic data or information through any computer resource for cyber security</heading>
+        <content><p>Power to authorise monitoring and collection of traffic data for cyber security (failure to assist up to 3 years and fine).</p></content>
+      </section>
+      <section eId="sec_70">
+        <num>70</num>
+        <heading>Protected system</heading>
+        <content><p>Protected system - securing unauthorised access is punishable up to 10 years and fine (sub-section (3)).</p></content>
+      </section>
+      <section eId="sec_70a">
+        <num>70A</num>
+        <heading>National nodal agency</heading>
+        <content><p>National nodal agency (NCIIPC) for Critical Information Infrastructure protection.</p></content>
+      </section>
+      <section eId="sec_70b">
+        <num>70B</num>
+        <heading>Indian Computer Emergency Response Team to serve as national agency for incident response</heading>
+        <content><p>Indian Computer Emergency Response Team (CERT-In); sub-section (6) empowers CERT-In to call for information / issue directions; non-compliance up to 1 year or Rs.1 lakh (70B(7)).</p></content>
+      </section>
+      <section eId="sec_71">
+        <num>71</num>
+        <heading>Penalty for misrepresentation</heading>
+        <content><p>Penalty for misrepresentation to the Controller/Certifying Authority.</p></content>
+      </section>
+      <section eId="sec_72">
+        <num>72</num>
+        <heading>Penalty for Breach of confidentiality and privacy</heading>
+        <content><p>Penalty for breach of confidentiality and privacy.</p></content>
+      </section>
+      <section eId="sec_72a">
+        <num>72A</num>
+        <heading>Punishment for disclosure of information in breach of lawful contract</heading>
+        <content><p>Punishment for disclosure of information in breach of a lawful contract.</p></content>
+      </section>
+      <section eId="sec_73">
+        <num>73</num>
+        <heading>Penalty for publishing electronic signature Certificate false in certain particulars</heading>
+        <content><p>Penalty for publishing an electronic signature Certificate false in certain particulars.</p></content>
+      </section>
+      <section eId="sec_74">
+        <num>74</num>
+        <heading>Publication for fraudulent purpose</heading>
+        <content><p>Publication of an electronic signature Certificate for a fraudulent purpose.</p></content>
+      </section>
+      <section eId="sec_75">
+        <num>75</num>
+        <heading>Act to apply for offence or contravention committed outside India</heading>
+        <content><p>Provides for act to apply for offence or contravention committed outside india.</p></content>
+      </section>
+      <section eId="sec_76">
+        <num>76</num>
+        <heading>Confiscation</heading>
+        <content><p>Provides for confiscation.</p></content>
+      </section>
+      <section eId="sec_77">
+        <num>77</num>
+        <heading>Compensation, penalties or confiscation not to interfere with other punishment</heading>
+        <content><p>Provides for compensation, penalties or confiscation not to interfere with other punishment.</p></content>
+      </section>
+      <section eId="sec_77a">
+        <num>77A</num>
+        <heading>Compounding of offences</heading>
+        <content><p>Provides for compounding of offences.</p></content>
+      </section>
+      <section eId="sec_77b">
+        <num>77B</num>
+        <heading>Offences with three years imprisonment to be bailable</heading>
+        <content><p>Provides for offences with three years imprisonment to be bailable.</p></content>
+      </section>
+      <section eId="sec_78">
+        <num>78</num>
+        <heading>Power to investigate offences</heading>
+        <content><p>Provides for power to investigate offences.</p></content>
+      </section>
+      <section eId="sec_79">
+        <num>79</num>
+        <heading>Exemption from liability of intermediary in certain cases</heading>
+        <content><p>Exemption from liability of an intermediary in certain cases (safe harbour, subject to due diligence).</p></content>
+      </section>
+      <section eId="sec_79a">
+        <num>79A</num>
+        <heading>Central Government to notify Examiner of Electronic Evidence</heading>
+        <content><p>Central Government to notify the Examiner of Electronic Evidence.</p></content>
+      </section>
+      <section eId="sec_80">
+        <num>80</num>
+        <heading>Power of police officer and other officers to enter, search, etc.</heading>
+        <content><p>Provides for power of police officer and other officers to enter, search, etc..</p></content>
+      </section>
+      <section eId="sec_81">
+        <num>81</num>
+        <heading>Act to have overriding effect</heading>
+        <content><p>Provides for act to have overriding effect.</p></content>
+      </section>
+      <section eId="sec_81a">
+        <num>81A</num>
+        <heading>Application of the Act to electronic cheque and truncated cheque</heading>
+        <content><p>Provides for application of the act to electronic cheque and truncated cheque.</p></content>
+      </section>
+      <section eId="sec_82">
+        <num>82</num>
+        <heading>Controller, Deputy Controller and Assistant Controller to be public servants</heading>
+        <content><p>Provides for controller, deputy controller and assistant controller to be public servants.</p></content>
+      </section>
+      <section eId="sec_83">
+        <num>83</num>
+        <heading>Power to give directions</heading>
+        <content><p>Provides for power to give directions.</p></content>
+      </section>
+      <section eId="sec_84">
+        <num>84</num>
+        <heading>Protection of action taken in good faith</heading>
+        <content><p>Provides for protection of action taken in good faith.</p></content>
+      </section>
+      <section eId="sec_84a">
+        <num>84A</num>
+        <heading>Modes or methods for encryption</heading>
+        <content><p>Modes or methods for encryption.</p></content>
+      </section>
+      <section eId="sec_84b">
+        <num>84B</num>
+        <heading>Punishment for abetment of offences</heading>
+        <content><p>Provides for punishment for abetment of offences.</p></content>
+      </section>
+      <section eId="sec_84c">
+        <num>84C</num>
+        <heading>Punishment for attempt to commit offences</heading>
+        <content><p>Provides for punishment for attempt to commit offences.</p></content>
+      </section>
+      <section eId="sec_85">
+        <num>85</num>
+        <heading>Offences by companies</heading>
+        <content><p>Offences by companies.</p></content>
+      </section>
+      <section eId="sec_86">
+        <num>86</num>
+        <heading>Removal of difficulties</heading>
+        <content><p>Provides for removal of difficulties.</p></content>
+      </section>
+      <section eId="sec_87">
+        <num>87</num>
+        <heading>Power of Central Government to make rules</heading>
+        <content><p>Power of the Central Government to make rules. NOTE (legal team): this is a rule-making power, not a compliance provision.</p></content>
+      </section>
+      <section eId="sec_88">
+        <num>88</num>
+        <heading>Constitution of Advisory Committee</heading>
+        <content><p>Constitution of the Cyber Regulations Advisory Committee.</p></content>
+      </section>
+      <section eId="sec_89">
+        <num>89</num>
+        <heading>Power of Controller to make regulations</heading>
+        <content><p>Power of the Controller to make regulations.</p></content>
+      </section>
+      <section eId="sec_90">
+        <num>90</num>
+        <heading>Power of State Government to make rules</heading>
+        <content><p>Power of the State Government to make rules.</p></content>
+      </section>
+      <section eId="sec_91">
+        <num>91</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_92">
+        <num>92</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_93">
+        <num>93</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <section eId="sec_94">
+        <num>94</num>
+        <heading>[Omitted.]</heading>
+        <content><p>[Omitted.]</p></content>
+      </section>
+      <hcontainer name="penalties">
+        <heading>Penalties</heading>
+        <penalty>
+          <offence>Damage to a computer, computer system or data (Section 43) / failure to protect data (Section 43A - OMITTED)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to furnish information/return, or maintain books (Section 44) / residuary contravention (Section 45)</offence>
+          <consequence>0.015 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Tampering with computer source documents (Section 65)</offence>
+          <consequence>0.02 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Computer related offences (Section 66) / identity theft, personation, privacy (Sections 66B-66E)</offence>
+          <consequence>0.05 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Cyber terrorism (Section 66F)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Publishing/transmitting obscene, sexually explicit or child sexual abuse material (Sections 67, 67A, 67B)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure of an intermediary to preserve and retain information (Section 67C)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to comply with the Controller's directions (Section 68)</offence>
+          <consequence>0.01 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to assist interception/monitoring/decryption, or to comply with a blocking direction (Sections 69, 69A)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to assist traffic-data monitoring for cyber security (Section 69B)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Securing unauthorised access to a Protected System (Section 70(3))</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Failure to provide information to, or comply with directions of, CERT-In (Section 70B(7))</offence>
+          <consequence>0.01 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Misrepresentation (Section 71), breach of confidentiality/privacy (Section 72), disclosure in breach of lawful contract (Section 72A), false electronic signature Certificate (Sections 73-74)</offence>
+          <consequence>0.01 crore</consequence>
+        </penalty>
+        <penalty>
+          <offence>Offences by companies (Section 85)</offence>
+          <consequence>0.0 crore</consequence>
+        </penalty>
+      </hcontainer>
+    </body>
+  </act>
+</akomaNtoso>
