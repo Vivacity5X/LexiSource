@@ -15,7 +15,7 @@ from sqlalchemy import select
 
 from app.config import PROJECT_ROOT, SOURCES
 from app.db import SessionLocal
-from app.models import Chunk, Document, Page
+from app.models import Chunk, ChunkEmbedding, Document, Page
 
 
 def main() -> None:
@@ -47,6 +47,19 @@ def main() -> None:
                     select(Chunk).where(Chunk.document_id == source.id).order_by(Chunk.chunk_index)
                 )
             )
+            embeddings = list(
+                session.scalars(
+                    select(ChunkEmbedding)
+                    .join(Chunk, Chunk.id == ChunkEmbedding.chunk_id)
+                    .where(Chunk.document_id == source.id)
+                )
+            )
+            if len(embeddings) != len(chunks):
+                errors.append(f"{source.id}: found embeddings for {len(embeddings)} of {len(chunks)} chunks")
+            if any(embedding.model_name != "sentence-transformers/all-MiniLM-L6-v2" for embedding in embeddings):
+                errors.append(f"{source.id}: unexpected embedding model in index")
+            if any(len(embedding.vector) != 384 for embedding in embeddings):
+                errors.append(f"{source.id}: embedding dimension mismatch")
             page_by_number = {page.page_number: page.text for page in pages}
             for chunk in chunks:
                 if not chunk.page_numbers or any(page not in page_by_number for page in chunk.page_numbers):
@@ -73,6 +86,7 @@ def main() -> None:
                     "pdf_pages": len(pdf),
                     "page_records": len(pages),
                     "chunks": len(chunks),
+                    "embeddings": len(embeddings),
                     "provision_chunks": sum(chunk.provision_id is not None for chunk in chunks),
                     "unique_provisions": len({chunk.provision_id for chunk in chunks if chunk.provision_id}),
                     "fallback_chunks": sum(chunk.provision_id is None for chunk in chunks),

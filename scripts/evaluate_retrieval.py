@@ -1,4 +1,4 @@
-"""Evaluate BM25 retrieval against the checked Day 1 gold set."""
+"""Evaluate hybrid retrieval against the checked Day 1 gold set."""
 
 from __future__ import annotations
 
@@ -71,7 +71,8 @@ def main() -> None:
                     item["answerable"] and set(hit["pdf_pages"]).intersection(item["expected_pages"])
                 )
             top_score = hits[0]["score"] if hits else 0.0
-            threshold_scores.append((item["answerable"], top_score))
+            top_semantic_score = max((hit["semantic_score"] for hit in hits), default=-1.0)
+            threshold_scores.append((item["answerable"], top_semantic_score))
             rows.append(
                 {
                     "id": item["id"],
@@ -80,12 +81,17 @@ def main() -> None:
                     "expected_provision": item["expected_provision"],
                     "expected_pages": item["expected_pages"],
                     "top_score": top_score,
+                    "top_semantic_score": top_semantic_score,
                     "hits": [
                         {
                             "document_id": hit["document_id"],
                             "provision_id": hit["provision_id"],
                             "pdf_pages": hit["pdf_pages"],
                             "score": hit["score"],
+                            "bm25_score": hit["bm25_score"],
+                            "semantic_score": hit["semantic_score"],
+                            "bm25_rank": hit["bm25_rank"],
+                            "semantic_rank": hit["semantic_rank"],
                             "provision_match": hit["expected_provision_match"],
                             "page_overlap": hit["expected_page_overlap"],
                         }
@@ -107,7 +113,9 @@ def main() -> None:
 
     supported_rows = [row for row in rows if row["answerable"]]
     unsupported_rows = [row for row in rows if not row["answerable"]]
-    threshold = balanced_threshold([(row["answerable"], row["top_score"]) for row in rows])
+    threshold = balanced_threshold(
+        [(row["answerable"], row["top_semantic_score"]) for row in rows]
+    )
     metrics = {
         "answerable_questions": len(answerable),
         "unsupported_questions": len(unsupported),
@@ -119,8 +127,8 @@ def main() -> None:
         "provision_accuracy_at_3": metric(supported_rows, lambda row: any(hit["provision_match"] for hit in row["hits"])),
         "citation_page_accuracy_at_1": metric(supported_rows, lambda row: bool(row["hits"] and row["hits"][0]["page_overlap"])),
         "citation_page_accuracy_at_3": metric(supported_rows, lambda row: any(hit["page_overlap"] for hit in row["hits"])),
-        "unsupported_top_score_mean": sum(row["top_score"] for row in unsupported_rows) / len(unsupported_rows) if unsupported_rows else 0.0,
-        "calibration_only_abstention_threshold": threshold,
+        "unsupported_top_semantic_score_mean": sum(row["top_semantic_score"] for row in unsupported_rows) / len(unsupported_rows) if unsupported_rows else 0.0,
+        "calibration_only_semantic_threshold": threshold,
         "threshold_caveat": "Threshold is fitted on this same 40-item gold set; it is a calibration diagnostic, not independent validation.",
     }
     report = {"metrics": metrics, "questions": rows}

@@ -2,20 +2,20 @@
   "metrics": {
     "answerable_questions": 32,
     "unsupported_questions": 8,
-    "recall_at_3": 0.90625,
-    "mrr_at_3": 0.8020833333333334,
+    "recall_at_3": 0.9375,
+    "mrr_at_3": 0.75,
     "expected_document_accuracy_at_1": 0.9375,
     "expected_document_accuracy_at_3": 1.0,
-    "provision_accuracy_at_1": 0.71875,
-    "provision_accuracy_at_3": 0.90625,
-    "citation_page_accuracy_at_1": 0.75,
-    "citation_page_accuracy_at_3": 0.9375,
-    "unsupported_top_score_mean": 19.529379470062768,
-    "calibration_only_abstention_threshold": {
-      "threshold": 21.0889474764114,
-      "balanced_accuracy": 0.75,
-      "sensitivity": 0.75,
-      "specificity": 0.75
+    "provision_accuracy_at_1": 0.59375,
+    "provision_accuracy_at_3": 0.9375,
+    "citation_page_accuracy_at_1": 0.65625,
+    "citation_page_accuracy_at_3": 1.0,
+    "unsupported_top_semantic_score_mean": 0.5005308769102941,
+    "calibration_only_semantic_threshold": {
+      "threshold": 0.5536797693846374,
+      "balanced_accuracy": 0.859375,
+      "sensitivity": 0.84375,
+      "specificity": 0.875
     },
     "threshold_caveat": "Threshold is fitted on this same 40-item gold set; it is a calibration diagnostic, not independent validation."
   },
@@ -29,7 +29,8 @@
         3,
         4
       ],
-      "top_score": 32.11959863179503,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.7346984738054707,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
@@ -38,7 +39,11 @@
             3,
             4
           ],
-          "score": 32.11959863179503,
+          "score": 0.03278688524590164,
+          "bm25_score": 32.39120289435198,
+          "semantic_score": 0.7346984738054707,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -46,20 +51,27 @@
           "document_id": "dpdp_act_2023",
           "provision_id": "17",
           "pdf_pages": [
-            11,
-            12
+            11
           ],
-          "score": 28.28948082680686,
+          "score": 0.03225806451612903,
+          "bm25_score": 25.695365102578087,
+          "semantic_score": 0.7032838050422495,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "17",
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "15",
           "pdf_pages": [
-            11
+            7
           ],
-          "score": 24.09629773635513,
+          "score": 0.031009615384615385,
+          "bm25_score": 21.963362357460017,
+          "semantic_score": 0.6414501203920807,
+          "bm25_rank": 4,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
         }
@@ -73,17 +85,21 @@
       "expected_pages": [
         4
       ],
-      "top_score": 18.82001814930951,
+      "top_score": 0.030679156908665108,
+      "top_semantic_score": 0.7861806240381823,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "5",
+          "provision_id": "4",
           "pdf_pages": [
-            4,
-            5
+            4
           ],
-          "score": 18.82001814930951,
-          "provision_match": false,
+          "score": 0.030679156908665108,
+          "bm25_score": 14.764772860126401,
+          "semantic_score": 0.7861806240381823,
+          "bm25_rank": 10,
+          "semantic_rank": 1,
+          "provision_match": true,
           "page_overlap": true
         },
         {
@@ -92,18 +108,25 @@
           "pdf_pages": [
             6
           ],
-          "score": 17.870386806752556,
+          "score": 0.030679156908665108,
+          "bm25_score": 18.123500418487296,
+          "semantic_score": 0.6467393996810971,
+          "bm25_rank": 1,
+          "semantic_rank": 10,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "7",
+          "document_id": "dpdp_act_2023",
+          "provision_id": "5",
           "pdf_pages": [
-            3,
             4
           ],
-          "score": 16.049259438031175,
+          "score": 0.030536130536130537,
+          "bm25_score": 15.175628386583659,
+          "semantic_score": 0.6629580203341087,
+          "bm25_rank": 6,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": true
         }
@@ -118,8 +141,23 @@
         4,
         5
       ],
-      "top_score": 19.0603419065281,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.7265496395324833,
       "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 0.032266458495966696,
+          "bm25_score": 19.006619026424737,
+          "semantic_score": 0.7265496395324833,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
+          "provision_match": false,
+          "page_overlap": false
+        },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "5",
@@ -127,30 +165,27 @@
             4,
             5
           ],
-          "score": 19.0603419065281,
+          "score": 0.03128054740957967,
+          "bm25_score": 18.408216570733007,
+          "semantic_score": 0.72067513930393,
+          "bm25_rank": 2,
+          "semantic_rank": 6,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "9",
-          "pdf_pages": [
-            8
-          ],
-          "score": 19.045227481675003,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "dpdp_act_2023",
           "provision_id": "6",
           "pdf_pages": [
-            5,
             6
           ],
-          "score": 18.892947458247917,
+          "score": 0.030536130536130537,
+          "bm25_score": 17.750508349314014,
+          "semantic_score": 0.7220143224034674,
+          "bm25_rank": 6,
+          "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": false
         }
       ]
     },
@@ -164,16 +199,20 @@
         6,
         7
       ],
-      "top_score": 13.68711594175193,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.47802209049841754,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "6",
           "pdf_pages": [
-            5,
-            6
+            5
           ],
-          "score": 13.68711594175193,
+          "score": 0.03278688524590164,
+          "bm25_score": 14.530896184698012,
+          "semantic_score": 0.47802209049841754,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -181,20 +220,27 @@
           "document_id": "dpdp_rules_2025",
           "provision_id": "23",
           "pdf_pages": [
-            10,
-            11
+            10
           ],
-          "score": 12.371399914129388,
+          "score": 0.031754032258064516,
+          "bm25_score": 13.540941121315415,
+          "semantic_score": 0.42450430453687643,
+          "bm25_rank": 2,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "3",
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "4",
           "pdf_pages": [
-            10
+            2
           ],
-          "score": 11.2572561860731,
+          "score": 0.030621785881252923,
+          "bm25_score": 8.948284878242319,
+          "semantic_score": 0.47141691781706974,
+          "bm25_rank": 9,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         }
@@ -209,7 +255,8 @@
         7,
         8
       ],
-      "top_score": 12.893960163700395,
+      "top_score": 0.03021353930031804,
+      "top_semantic_score": 0.6048570512818628,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
@@ -218,7 +265,11 @@
             10,
             11
           ],
-          "score": 12.893960163700395,
+          "score": 0.03021353930031804,
+          "bm25_score": 12.756378691208512,
+          "semantic_score": 0.5688957889790603,
+          "bm25_rank": 2,
+          "semantic_rank": 11,
           "provision_match": false,
           "page_overlap": false
         },
@@ -229,7 +280,11 @@
             8,
             9
           ],
-          "score": 12.767727072815642,
+          "score": 0.029877369007803793,
+          "bm25_score": 10.609198518841268,
+          "semantic_score": 0.6048570512818628,
+          "bm25_rank": 9,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": true
         },
@@ -239,7 +294,11 @@
           "pdf_pages": [
             10
           ],
-          "score": 12.046805003835626,
+          "score": 0.028958333333333336,
+          "bm25_score": 12.144659663722424,
+          "semantic_score": 0.5645242279046225,
+          "bm25_rank": 4,
+          "semantic_rank": 15,
           "provision_match": false,
           "page_overlap": false
         }
@@ -253,27 +312,36 @@
       "expected_pages": [
         8
       ],
-      "top_score": 23.64347148435896,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.6703099712470391,
       "hits": [
-        {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "23",
-          "pdf_pages": [
-            14
-          ],
-          "score": 23.64347148435896,
-          "provision_match": false,
-          "page_overlap": false
-        },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "9",
           "pdf_pages": [
             8
           ],
-          "score": 22.915796508789356,
+          "score": 0.032266458495966696,
+          "bm25_score": 22.67916118904253,
+          "semantic_score": 0.6703099712470391,
+          "bm25_rank": 3,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "23",
+          "pdf_pages": [
+            14
+          ],
+          "score": 0.032266458495966696,
+          "bm25_score": 22.786295883243838,
+          "semantic_score": 0.5911826337605105,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
+          "provision_match": false,
+          "page_overlap": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -281,7 +349,11 @@
           "pdf_pages": [
             6
           ],
-          "score": 22.33737773922324,
+          "score": 0.03225806451612903,
+          "bm25_score": 22.761947697259327,
+          "semantic_score": 0.6268908550421787,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         }
@@ -296,19 +368,9 @@
         9,
         10
       ],
-      "top_score": 21.09505601309463,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.7120766139322524,
       "hits": [
-        {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "14",
-          "pdf_pages": [
-            6,
-            7
-          ],
-          "score": 21.09505601309463,
-          "provision_match": false,
-          "page_overlap": false
-        },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "15",
@@ -316,17 +378,40 @@
             10,
             11
           ],
-          "score": 20.316552224600002,
+          "score": 0.03252247488101534,
+          "bm25_score": 20.038257663571752,
+          "semantic_score": 0.7120766139322524,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": true
         },
         {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "14",
+          "pdf_pages": [
+            6,
+            7
+          ],
+          "score": 0.032018442622950824,
+          "bm25_score": 22.10540001247371,
+          "semantic_score": 0.6512985932574139,
+          "bm25_rank": 1,
+          "semantic_rank": 4,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
           "document_id": "dpdp_act_2023",
-          "provision_id": "12",
+          "provision_id": "13",
           "pdf_pages": [
             10
           ],
-          "score": 18.195097038182432,
+          "score": 0.0315136476426799,
+          "bm25_score": 13.82950780254206,
+          "semantic_score": 0.662867371390822,
+          "bm25_rank": 5,
+          "semantic_rank": 2,
           "provision_match": true,
           "page_overlap": true
         }
@@ -340,7 +425,8 @@
       "expected_pages": [
         11
       ],
-      "top_score": 24.314637107559506,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.8218560653390966,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
@@ -349,7 +435,11 @@
             3,
             4
           ],
-          "score": 24.314637107559506,
+          "score": 0.032266458495966696,
+          "bm25_score": 24.85522140295283,
+          "semantic_score": 0.7330828786066604,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
@@ -357,22 +447,29 @@
           "document_id": "dpdp_act_2023",
           "provision_id": "17",
           "pdf_pages": [
-            11,
-            12
+            11
           ],
-          "score": 23.791197972817862,
+          "score": 0.031754032258064516,
+          "bm25_score": 23.275439807912214,
+          "semantic_score": 0.7076668606448793,
+          "bm25_rank": 2,
+          "semantic_rank": 4,
           "provision_match": true,
           "page_overlap": true
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "17",
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "15",
           "pdf_pages": [
-            11
+            7
           ],
-          "score": 21.182479179652006,
-          "provision_match": true,
-          "page_overlap": true
+          "score": 0.031544957774465976,
+          "bm25_score": 18.102398320455144,
+          "semantic_score": 0.8218560653390966,
+          "bm25_rank": 6,
+          "semantic_rank": 1,
+          "provision_match": false,
+          "page_overlap": false
         }
       ]
     },
@@ -385,36 +482,48 @@
         1,
         2
       ],
-      "top_score": 36.626164166547255,
+      "top_score": 0.030621785881252923,
+      "top_semantic_score": 0.5140581710694309,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
-          "provision_id": "3",
+          "provision_id": "4",
           "pdf_pages": [
-            1,
             2
           ],
-          "score": 36.626164166547255,
-          "provision_match": true,
+          "score": 0.030621785881252923,
+          "bm25_score": 17.89369972846506,
+          "semantic_score": 0.5140581710694309,
+          "bm25_rank": 9,
+          "semantic_rank": 2,
+          "provision_match": false,
           "page_overlap": true
         },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "6",
           "pdf_pages": [
-            5
+            6
           ],
-          "score": 22.472184751940503,
+          "score": 0.030330882352941176,
+          "bm25_score": 18.28548380166384,
+          "semantic_score": 0.4859752899697028,
+          "bm25_rank": 8,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "it_act_2000",
-          "provision_id": "12",
+          "document_id": "dpdp_act_2023",
+          "provision_id": "5",
           "pdf_pages": [
-            11
+            4
           ],
-          "score": 22.067720527842923,
+          "score": 0.029138513513513514,
+          "bm25_score": 20.46903729423283,
+          "semantic_score": 0.39739957733387266,
+          "bm25_rank": 4,
+          "semantic_rank": 14,
           "provision_match": false,
           "page_overlap": false
         }
@@ -428,18 +537,9 @@
       "expected_pages": [
         2
       ],
-      "top_score": 24.22054880352747,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.6702344479999385,
       "hits": [
-        {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "4",
-          "pdf_pages": [
-            2
-          ],
-          "score": 24.22054880352747,
-          "provision_match": true,
-          "page_overlap": true
-        },
         {
           "document_id": "dpdp_rules_2025",
           "provision_id": "23",
@@ -447,19 +547,42 @@
             9,
             10
           ],
-          "score": 21.44146032559724,
+          "score": 0.03252247488101534,
+          "bm25_score": 22.518197207864052,
+          "semantic_score": 0.6702344479999385,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "2",
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "4",
           "pdf_pages": [
             2
           ],
-          "score": 19.98162084626767,
-          "provision_match": false,
+          "score": 0.032018442622950824,
+          "bm25_score": 23.40162537782102,
+          "semantic_score": 0.632895808035597,
+          "bm25_rank": 1,
+          "semantic_rank": 4,
+          "provision_match": true,
           "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "14",
+          "pdf_pages": [
+            6,
+            7
+          ],
+          "score": 0.030303030303030304,
+          "bm25_score": 17.35096817569663,
+          "semantic_score": 0.6266677991708791,
+          "bm25_rank": 6,
+          "semantic_rank": 6,
+          "provision_match": false,
+          "page_overlap": false
         }
       ]
     },
@@ -471,7 +594,8 @@
       "expected_pages": [
         3
       ],
-      "top_score": 25.738142199617652,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6430317437625668,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
@@ -479,7 +603,11 @@
           "pdf_pages": [
             3
           ],
-          "score": 25.738142199617652,
+          "score": 0.03278688524590164,
+          "bm25_score": 25.141503809793534,
+          "semantic_score": 0.6430317437625668,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -489,18 +617,25 @@
           "pdf_pages": [
             4
           ],
-          "score": 19.058148603971745,
+          "score": 0.03200204813108039,
+          "bm25_score": 18.21735094011441,
+          "semantic_score": 0.5928073537217614,
+          "bm25_rank": 2,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
+          "document_id": "dpdp_rules_2025",
           "provision_id": "8",
           "pdf_pages": [
-            7,
-            8
+            4
           ],
-          "score": 16.393820851587247,
+          "score": 0.03055037313432836,
+          "bm25_score": 14.308871200909916,
+          "semantic_score": 0.5765347141871114,
+          "bm25_rank": 7,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         }
@@ -514,16 +649,20 @@
       "expected_pages": [
         3
       ],
-      "top_score": 31.613604491042437,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.7668284826290689,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
           "provision_id": "7",
           "pdf_pages": [
-            3,
-            4
+            3
           ],
-          "score": 31.613604491042437,
+          "score": 0.03278688524590164,
+          "bm25_score": 30.86230382668456,
+          "semantic_score": 0.7668284826290689,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -533,18 +672,26 @@
           "pdf_pages": [
             14
           ],
-          "score": 30.907413271494423,
+          "score": 0.031746031746031744,
+          "bm25_score": 27.15590873186355,
+          "semantic_score": 0.6062626359168813,
+          "bm25_rank": 3,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "8",
+          "provision_id": "44",
           "pdf_pages": [
-            7,
-            8
+            20,
+            21
           ],
-          "score": 28.532839632912054,
+          "score": 0.0315136476426799,
+          "bm25_score": 25.78106367500216,
+          "semantic_score": 0.6106478392146694,
+          "bm25_rank": 5,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         }
@@ -558,7 +705,8 @@
       "expected_pages": [
         4
       ],
-      "top_score": 37.81753627452071,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.798050796023972,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
@@ -566,7 +714,25 @@
           "pdf_pages": [
             4
           ],
-          "score": 37.81753627452071,
+          "score": 0.03252247488101534,
+          "bm25_score": 27.75915690056788,
+          "semantic_score": 0.798050796023972,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "8",
+          "pdf_pages": [
+            4
+          ],
+          "score": 0.03252247488101534,
+          "bm25_score": 35.517164055390296,
+          "semantic_score": 0.7089475202334524,
+          "bm25_rank": 1,
+          "semantic_rank": 2,
           "provision_match": true,
           "page_overlap": true
         },
@@ -577,17 +743,11 @@
             7,
             8
           ],
-          "score": 24.821812331364587,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "12",
-          "pdf_pages": [
-            10
-          ],
-          "score": 21.587669332173405,
+          "score": 0.03149801587301587,
+          "bm25_score": 24.97409513211276,
+          "semantic_score": 0.5846751090276785,
+          "bm25_rank": 3,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         }
@@ -601,7 +761,8 @@
       "expected_pages": [
         4
       ],
-      "top_score": 22.610675380010747,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.8068718216918976,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
@@ -609,7 +770,11 @@
           "pdf_pages": [
             4
           ],
-          "score": 22.610675380010747,
+          "score": 0.03278688524590164,
+          "bm25_score": 23.024090558948686,
+          "semantic_score": 0.8068718216918976,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -619,19 +784,28 @@
           "pdf_pages": [
             8
           ],
-          "score": 18.548950361117214,
+          "score": 0.03225806451612903,
+          "bm25_score": 18.770574805106282,
+          "semantic_score": 0.7502357357273427,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_rules_2025",
-          "provision_id": "8",
+          "provision_id": "14",
           "pdf_pages": [
-            4
+            6,
+            7
           ],
-          "score": 16.341334786144387,
+          "score": 0.030776515151515152,
+          "bm25_score": 15.326683001298594,
+          "semantic_score": 0.6303996832912538,
+          "bm25_rank": 4,
+          "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": false
         }
       ]
     },
@@ -644,8 +818,23 @@
         4,
         5
       ],
-      "top_score": 32.3896967156856,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.6900914854456197,
       "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "9",
+          "pdf_pages": [
+            8
+          ],
+          "score": 0.03252247488101534,
+          "bm25_score": 27.99742568029516,
+          "semantic_score": 0.6900914854456197,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
+          "provision_match": false,
+          "page_overlap": false
+        },
         {
           "document_id": "dpdp_rules_2025",
           "provision_id": "10",
@@ -653,7 +842,11 @@
             4,
             5
           ],
-          "score": 32.3896967156856,
+          "score": 0.032266458495966696,
+          "bm25_score": 30.78494281770962,
+          "semantic_score": 0.5864229201206963,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
           "provision_match": true,
           "page_overlap": true
         },
@@ -663,19 +856,13 @@
           "pdf_pages": [
             5
           ],
-          "score": 29.412929208085846,
+          "score": 0.030776515151515152,
+          "bm25_score": 27.3494952052474,
+          "semantic_score": 0.5323457435826645,
+          "bm25_rank": 4,
+          "semantic_rank": 6,
           "provision_match": true,
           "page_overlap": true
-        },
-        {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "9",
-          "pdf_pages": [
-            8
-          ],
-          "score": 28.51256690893255,
-          "provision_match": false,
-          "page_overlap": false
         }
       ]
     },
@@ -687,7 +874,8 @@
       "expected_pages": [
         5
       ],
-      "top_score": 37.415634093531025,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6823053402534345,
       "hits": [
         {
           "document_id": "dpdp_rules_2025",
@@ -696,7 +884,11 @@
             5,
             6
           ],
-          "score": 37.415634093531025,
+          "score": 0.03278688524590164,
+          "bm25_score": 39.629572370413534,
+          "semantic_score": 0.6823053402534345,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -706,19 +898,28 @@
           "pdf_pages": [
             8
           ],
-          "score": 34.32168978096569,
+          "score": 0.03225806451612903,
+          "bm25_score": 34.11175855848061,
+          "semantic_score": 0.6665033264555545,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "2",
+          "document_id": "dpdp_rules_2025",
+          "provision_id": "10",
           "pdf_pages": [
-            2
+            4,
+            5
           ],
-          "score": 29.898288369924632,
+          "score": 0.03057889822595705,
+          "bm25_score": 21.61754447953764,
+          "semantic_score": 0.5370430628118238,
+          "bm25_rank": 8,
+          "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": true
         }
       ]
     },
@@ -730,7 +931,8 @@
       "expected_pages": [
         9
       ],
-      "top_score": 23.253511865901988,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6814101448995201,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -738,7 +940,11 @@
           "pdf_pages": [
             10
           ],
-          "score": 23.253511865901988,
+          "score": 0.03278688524590164,
+          "bm25_score": 23.36752087937428,
+          "semantic_score": 0.6814101448995201,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": false
         },
@@ -748,20 +954,28 @@
           "pdf_pages": [
             9
           ],
-          "score": 22.782913308857136,
+          "score": 0.03225806451612903,
+          "bm25_score": 23.03529041619962,
+          "semantic_score": 0.638761759775341,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "it_act_2000",
-          "provision_id": "13",
+          "provision_id": "6",
           "pdf_pages": [
-            11,
-            12
+            9,
+            10
           ],
-          "score": 17.178736988317027,
+          "score": 0.030798389007344232,
+          "bm25_score": 14.633207757545966,
+          "semantic_score": 0.6294934962138701,
+          "bm25_rank": 7,
+          "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": true
         }
       ]
     },
@@ -774,7 +988,8 @@
         18,
         19
       ],
-      "top_score": 29.38396584415016,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.5854768900690798,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -782,19 +997,28 @@
           "pdf_pages": [
             19
           ],
-          "score": 29.38396584415016,
+          "score": 0.03252247488101534,
+          "bm25_score": 26.94939802066136,
+          "semantic_score": 0.5440760477066264,
+          "bm25_rank": 1,
+          "semantic_rank": 2,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "it_act_2000",
-          "provision_id": "66F",
+          "provision_id": "43A",
           "pdf_pages": [
-            25
+            19,
+            20
           ],
-          "score": 24.51198509720742,
+          "score": 0.03177805800756621,
+          "bm25_score": 21.73313327300619,
+          "semantic_score": 0.5854768900690798,
+          "bm25_rank": 5,
+          "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": true
         },
         {
           "document_id": "it_act_2000",
@@ -803,7 +1027,11 @@
             18,
             19
           ],
-          "score": 22.311596031539693,
+          "score": 0.030117753623188408,
+          "bm25_score": 21.97734742682102,
+          "semantic_score": 0.47769626476576227,
+          "bm25_rank": 4,
+          "semantic_rank": 9,
           "provision_match": true,
           "page_overlap": true
         }
@@ -818,7 +1046,8 @@
         19,
         20
       ],
-      "top_score": 31.557090022426262,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6724739174679204,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -827,9 +1056,27 @@
             19,
             20
           ],
-          "score": 31.557090022426262,
+          "score": 0.03278688524590164,
+          "bm25_score": 28.709416512393716,
+          "semantic_score": 0.6724739174679204,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": null,
+          "pdf_pages": [
+            1
+          ],
+          "score": 0.03200204813108039,
+          "bm25_score": 21.64052389744058,
+          "semantic_score": 0.5442129581465442,
+          "bm25_rank": 2,
+          "semantic_rank": 3,
+          "provision_match": false,
+          "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -838,17 +1085,11 @@
             2,
             3
           ],
-          "score": 25.368818707773393,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "6",
-          "pdf_pages": [
-            3
-          ],
-          "score": 21.576906414229377,
+          "score": 0.03055037313432836,
+          "bm25_score": 20.893129374296915,
+          "semantic_score": 0.5159643801913386,
+          "bm25_rank": 4,
+          "semantic_rank": 7,
           "provision_match": false,
           "page_overlap": false
         }
@@ -862,7 +1103,8 @@
       "expected_pages": [
         24
       ],
-      "top_score": 49.46598992432551,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.5934278326573688,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -870,7 +1112,11 @@
           "pdf_pages": [
             24
           ],
-          "score": 49.46598992432551,
+          "score": 0.03278688524590164,
+          "bm25_score": 50.00394211895561,
+          "semantic_score": 0.5934278326573688,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -880,18 +1126,26 @@
           "pdf_pages": [
             8
           ],
-          "score": 22.97855763963189,
+          "score": 0.03200204813108039,
+          "bm25_score": 23.02288114129089,
+          "semantic_score": 0.5316088402811621,
+          "bm25_rank": 2,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "15",
+          "document_id": "it_act_2000",
+          "provision_id": "3A",
           "pdf_pages": [
-            10,
-            11
+            8,
+            9
           ],
-          "score": 17.68844869237393,
+          "score": 0.030834914611005692,
+          "bm25_score": 14.435602307689305,
+          "semantic_score": 0.5402526693040619,
+          "bm25_rank": 8,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         }
@@ -905,7 +1159,8 @@
       "expected_pages": [
         24
       ],
-      "top_score": 24.88705615451307,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6445345628534397,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -913,7 +1168,11 @@
           "pdf_pages": [
             24
           ],
-          "score": 24.88705615451307,
+          "score": 0.03278688524590164,
+          "bm25_score": 25.03509049924162,
+          "semantic_score": 0.6445345628534397,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
@@ -921,20 +1180,27 @@
           "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            10,
-            11
+            12
           ],
-          "score": 11.359793913249867,
+          "score": 0.0293236301369863,
+          "bm25_score": 7.7221893477802315,
+          "semantic_score": 0.42509728909950534,
+          "bm25_rank": 13,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "it_act_2000",
-          "provision_id": "75",
+          "provision_id": "66F",
           "pdf_pages": [
-            29
+            25
           ],
-          "score": 10.725874506080121,
+          "score": 0.029236022193768675,
+          "bm25_score": 9.309586903025705,
+          "semantic_score": 0.40659536157962867,
+          "bm25_rank": 6,
+          "semantic_rank": 11,
           "provision_match": false,
           "page_overlap": false
         }
@@ -949,7 +1215,8 @@
         24,
         25
       ],
-      "top_score": 40.314684202595664,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6541679092966091,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -958,28 +1225,40 @@
             24,
             25
           ],
-          "score": 40.314684202595664,
+          "score": 0.03278688524590164,
+          "bm25_score": 40.34267531279411,
+          "semantic_score": 0.6541679092966091,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
         {
-          "document_id": "it_act_2000",
-          "provision_id": "5",
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
           "pdf_pages": [
-            8
+            12
           ],
-          "score": 22.252050082223565,
+          "score": 0.03149801587301587,
+          "bm25_score": 20.893273604751247,
+          "semantic_score": 0.4618589647724785,
+          "bm25_rank": 3,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "4",
+          "provision_id": "3",
           "pdf_pages": [
-            16,
-            17
+            12,
+            13
           ],
-          "score": 20.95468181126227,
+          "score": 0.0288981288981289,
+          "bm25_score": 17.228246354313796,
+          "semantic_score": 0.44447817615617935,
+          "bm25_rank": 14,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
         }
@@ -993,18 +1272,9 @@
       "expected_pages": [
         27
       ],
-      "top_score": 26.319639519056963,
+      "top_score": 0.031754032258064516,
+      "top_semantic_score": 0.5106710543111228,
       "hits": [
-        {
-          "document_id": "it_act_2000",
-          "provision_id": "69A",
-          "pdf_pages": [
-            27
-          ],
-          "score": 26.319639519056963,
-          "provision_match": true,
-          "page_overlap": true
-        },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "37",
@@ -1012,20 +1282,42 @@
             17,
             18
           ],
-          "score": 21.167399427557385,
+          "score": 0.031754032258064516,
+          "bm25_score": 21.439953018396412,
+          "semantic_score": 0.5106710543111228,
+          "bm25_rank": 2,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "it_act_2000",
-          "provision_id": "69",
+          "provision_id": "69A",
           "pdf_pages": [
-            26,
             27
           ],
-          "score": 19.092355864693385,
-          "provision_match": false,
+          "score": 0.03131881575727918,
+          "bm25_score": 26.709206789584428,
+          "semantic_score": 0.48347576895687633,
+          "bm25_rank": 1,
+          "semantic_rank": 7,
+          "provision_match": true,
           "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
+          "pdf_pages": [
+            8,
+            9
+          ],
+          "score": 0.029709507042253523,
+          "bm25_score": 20.020709824546792,
+          "semantic_score": 0.47003762322921094,
+          "bm25_rank": 4,
+          "semantic_rank": 11,
+          "provision_match": false,
+          "page_overlap": false
         }
       ]
     },
@@ -1037,7 +1329,8 @@
       "expected_pages": [
         30
       ],
-      "top_score": 27.2935155300841,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.703411316977136,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -1045,29 +1338,39 @@
           "pdf_pages": [
             30
           ],
-          "score": 27.2935155300841,
+          "score": 0.03278688524590164,
+          "bm25_score": 21.886966081230067,
+          "semantic_score": 0.703411316977136,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
+          "provision_match": true,
+          "page_overlap": true
+        },
+        {
+          "document_id": "it_act_2000",
+          "provision_id": "79",
+          "pdf_pages": [
+            30
+          ],
+          "score": 0.03225806451612903,
+          "bm25_score": 21.284099387910445,
+          "semantic_score": 0.6930690008243561,
+          "bm25_rank": 2,
+          "semantic_rank": 2,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "4",
-          "pdf_pages": [
-            13,
-            14
-          ],
-          "score": 18.969855418406354,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            10,
-            11
+            12
           ],
-          "score": 17.5826050835868,
+          "score": 0.030330882352941176,
+          "bm25_score": 14.470139767259788,
+          "semantic_score": 0.6085910445424816,
+          "bm25_rank": 8,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1081,7 +1384,8 @@
       "expected_pages": [
         6
       ],
-      "top_score": 26.197826401944244,
+      "top_score": 0.03200204813108039,
+      "top_semantic_score": 0.5536797693846374,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
@@ -1089,30 +1393,41 @@
           "pdf_pages": [
             5
           ],
-          "score": 26.197826401944244,
+          "score": 0.03200204813108039,
+          "bm25_score": 26.881629477230998,
+          "semantic_score": 0.5368638091007204,
+          "bm25_rank": 2,
+          "semantic_rank": 3,
           "provision_match": true,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
+          "pdf_pages": [
+            17
+          ],
+          "score": 0.031754032258064516,
+          "bm25_score": 23.315369636959332,
+          "semantic_score": 0.5536797693846374,
+          "bm25_rank": 4,
+          "semantic_rank": 2,
+          "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            10
+            6
           ],
-          "score": 25.086568527625996,
+          "score": 0.031009615384615385,
+          "bm25_score": 22.288016193136567,
+          "semantic_score": 0.5304701898472803,
+          "bm25_rank": 5,
+          "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": false
-        },
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "3",
-          "pdf_pages": [
-            10,
-            11
-          ],
-          "score": 25.026574938133635,
-          "provision_match": true,
-          "page_overlap": false
+          "page_overlap": true
         }
       ]
     },
@@ -1124,7 +1439,8 @@
       "expected_pages": [
         7
       ],
-      "top_score": 19.340270923826566,
+      "top_score": 0.031099324975891997,
+      "top_semantic_score": 0.4979445700196155,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
@@ -1132,7 +1448,11 @@
           "pdf_pages": [
             7
           ],
-          "score": 19.340270923826566,
+          "score": 0.031099324975891997,
+          "bm25_score": 20.26308897026613,
+          "semantic_score": 0.47417066759968907,
+          "bm25_rank": 1,
+          "semantic_rank": 8,
           "provision_match": true,
           "page_overlap": true
         },
@@ -1140,21 +1460,28 @@
           "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            6,
-            7
+            5
           ],
-          "score": 18.76602140395417,
+          "score": 0.029513888888888888,
+          "bm25_score": 13.76287664691774,
+          "semantic_score": 0.4979445700196155,
+          "bm25_rank": 12,
+          "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": false
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "5",
+          "provision_id": "3",
           "pdf_pages": [
-            21
+            10
           ],
-          "score": 16.682596885745873,
-          "provision_match": false,
+          "score": 0.029418126757516764,
+          "bm25_score": 14.34808994260573,
+          "semantic_score": 0.47077154368207763,
+          "bm25_rank": 7,
+          "semantic_rank": 9,
+          "provision_match": true,
           "page_overlap": false
         }
       ]
@@ -1167,7 +1494,8 @@
       "expected_pages": [
         8
       ],
-      "top_score": 18.63391047591975,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.5877429558514915,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
@@ -1175,7 +1503,11 @@
           "pdf_pages": [
             15
           ],
-          "score": 18.63391047591975,
+          "score": 0.03278688524590164,
+          "bm25_score": 18.490618102858413,
+          "semantic_score": 0.5877429558514915,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1183,22 +1515,29 @@
           "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            7,
             8
           ],
-          "score": 16.96189149282859,
+          "score": 0.031024531024531024,
+          "bm25_score": 15.726397158334121,
+          "semantic_score": 0.5389828041183399,
+          "bm25_rank": 3,
+          "semantic_rank": 6,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "3",
+          "provision_id": "6",
           "pdf_pages": [
-            10,
-            11
+            21,
+            22
           ],
-          "score": 13.94997422069428,
-          "provision_match": true,
+          "score": 0.028205128205128206,
+          "bm25_score": 11.988719950550198,
+          "semantic_score": 0.42968007750835124,
+          "bm25_rank": 5,
+          "semantic_rank": 18,
+          "provision_match": false,
           "page_overlap": false
         }
       ]
@@ -1214,7 +1553,8 @@
         20,
         21
       ],
-      "top_score": 24.89632298687694,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.658822577100336,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
@@ -1223,18 +1563,25 @@
             17,
             18
           ],
-          "score": 24.89632298687694,
+          "score": 0.03278688524590164,
+          "bm25_score": 23.987198161505162,
+          "semantic_score": 0.658822577100336,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": true
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "2",
+          "provision_id": "4",
           "pdf_pages": [
-            2,
-            3
+            17
           ],
-          "score": 20.223576237149416,
+          "score": 0.031746031746031744,
+          "bm25_score": 18.955279586184403,
+          "semantic_score": 0.6437152764895411,
+          "bm25_rank": 3,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1242,10 +1589,13 @@
           "document_id": "it_intermediary_rules",
           "provision_id": "4A",
           "pdf_pages": [
-            19,
             20
           ],
-          "score": 18.037301088510652,
+          "score": 0.030776515151515152,
+          "bm25_score": 16.745839295206018,
+          "semantic_score": 0.5828891852549972,
+          "bm25_rank": 6,
+          "semantic_rank": 4,
           "provision_match": true,
           "page_overlap": true
         }
@@ -1259,7 +1609,8 @@
       "expected_pages": [
         22
       ],
-      "top_score": 15.8572298011597,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.4996539040896211,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
@@ -1267,27 +1618,39 @@
           "pdf_pages": [
             22
           ],
-          "score": 15.8572298011597,
+          "score": 0.03252247488101534,
+          "bm25_score": 15.919655115084007,
+          "semantic_score": 0.4996539040896211,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
         },
         {
-          "document_id": "it_act_2000",
-          "provision_id": "44",
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
           "pdf_pages": [
-            20
+            11
           ],
-          "score": 14.969382947028553,
+          "score": 0.032266458495966696,
+          "bm25_score": 15.933714633263007,
+          "semantic_score": 0.446512043265698,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "42",
+          "document_id": "it_intermediary_rules",
+          "provision_id": "4",
           "pdf_pages": [
-            19
+            14
           ],
-          "score": 14.819939256996069,
+          "score": 0.030776515151515152,
+          "bm25_score": 13.91402654786226,
+          "semantic_score": 0.43643395879495955,
+          "bm25_rank": 6,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1301,18 +1664,36 @@
       "expected_pages": [
         23
       ],
-      "top_score": 27.51003782965222,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.6733526672570493,
       "hits": [
         {
           "document_id": "it_intermediary_rules",
           "provision_id": "10",
           "pdf_pages": [
-            23,
-            24
+            23
           ],
-          "score": 27.51003782965222,
+          "score": 0.03278688524590164,
+          "bm25_score": 28.17454297250622,
+          "semantic_score": 0.6733526672570493,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": true,
           "page_overlap": true
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "12",
+          "pdf_pages": [
+            25
+          ],
+          "score": 0.031754032258064516,
+          "bm25_score": 20.107610379275773,
+          "semantic_score": 0.5959232743868695,
+          "bm25_rank": 4,
+          "semantic_rank": 2,
+          "provision_match": false,
+          "page_overlap": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1320,17 +1701,11 @@
           "pdf_pages": [
             24
           ],
-          "score": 23.71186704982688,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "2",
-          "pdf_pages": [
-            2
-          ],
-          "score": 21.480390013578866,
+          "score": 0.0304147465437788,
+          "bm25_score": 22.720092990733423,
+          "semantic_score": 0.49025526295046573,
+          "bm25_rank": 2,
+          "semantic_rank": 10,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1344,38 +1719,50 @@
       "expected_pages": [
         24
       ],
-      "top_score": 21.0889474764114,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.6999076139217784,
       "hits": [
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "10",
+          "pdf_pages": [
+            23
+          ],
+          "score": 0.03252247488101534,
+          "bm25_score": 18.33008105055496,
+          "semantic_score": 0.6999076139217784,
+          "bm25_rank": 2,
+          "semantic_rank": 1,
+          "provision_match": false,
+          "page_overlap": false
+        },
         {
           "document_id": "it_intermediary_rules",
           "provision_id": "11",
           "pdf_pages": [
             24
           ],
-          "score": 21.0889474764114,
+          "score": 0.032018442622950824,
+          "bm25_score": 18.580756404452497,
+          "semantic_score": 0.6054458439966117,
+          "bm25_rank": 1,
+          "semantic_rank": 4,
           "provision_match": true,
           "page_overlap": true
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "2",
+          "provision_id": "3",
           "pdf_pages": [
-            2
+            11
           ],
-          "score": 18.270726041412054,
+          "score": 0.03125763125763126,
+          "bm25_score": 16.71365585977432,
+          "semantic_score": 0.6043515007101639,
+          "bm25_rank": 3,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
-        },
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "10",
-          "pdf_pages": [
-            23,
-            24
-          ],
-          "score": 17.910514649062815,
-          "provision_match": false,
-          "page_overlap": true
         }
       ]
     },
@@ -1387,39 +1774,51 @@
       "expected_pages": [
         29
       ],
-      "top_score": 12.562317467712667,
+      "top_score": 0.03128054740957967,
+      "top_semantic_score": 0.6365100615389468,
       "hits": [
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "12",
-          "pdf_pages": [
-            24,
-            25
-          ],
-          "score": 12.562317467712667,
-          "provision_match": false,
-          "page_overlap": false
-        },
         {
           "document_id": "it_intermediary_rules",
           "provision_id": "5",
           "pdf_pages": [
             21
           ],
-          "score": 12.46585887693267,
+          "score": 0.03128054740957967,
+          "bm25_score": 12.212329725789179,
+          "semantic_score": 0.5042396393589414,
+          "bm25_rank": 2,
+          "semantic_rank": 6,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "it_intermediary_rules",
-          "provision_id": "13",
+          "provision_id": "12",
           "pdf_pages": [
-            25,
-            26
+            25
           ],
-          "score": 12.383770842368993,
+          "score": 0.031024531024531024,
+          "bm25_score": 10.013117694740316,
+          "semantic_score": 0.5414358430046361,
+          "bm25_rank": 6,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "19",
+          "pdf_pages": [
+            29,
+            30
+          ],
+          "score": 0.030886196246139225,
+          "bm25_score": 9.147298246458671,
+          "semantic_score": 0.6365100615389468,
+          "bm25_rank": 9,
+          "semantic_rank": 1,
+          "provision_match": true,
+          "page_overlap": true
         }
       ]
     },
@@ -1429,36 +1828,48 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 17.556742749209448,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.5343235054274846,
       "hits": [
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "4",
+          "pdf_pages": [
+            4
+          ],
+          "score": 0.032266458495966696,
+          "bm25_score": 15.068515026499421,
+          "semantic_score": 0.5343235054274846,
+          "bm25_rank": 3,
+          "semantic_rank": 1,
+          "provision_match": false,
+          "page_overlap": false
+        },
         {
           "document_id": "dpdp_act_2023",
           "provision_id": "9",
           "pdf_pages": [
             8
           ],
-          "score": 17.556742749209448,
+          "score": 0.03047794966520434,
+          "bm25_score": 17.513673306339065,
+          "semantic_score": 0.48612276244581587,
+          "bm25_rank": 1,
+          "semantic_rank": 11,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": null,
+          "provision_id": "7",
           "pdf_pages": [
-            1
+            6
           ],
-          "score": 16.433703951178284,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "23",
-          "pdf_pages": [
-            11,
-            12
-          ],
-          "score": 15.06869445331706,
+          "score": 0.03007688828584351,
+          "bm25_score": 13.069634037218092,
+          "semantic_score": 0.5036321996374278,
+          "bm25_rank": 7,
+          "semantic_rank": 6,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1470,19 +1881,9 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 25.645904586295437,
+      "top_score": 0.03128054740957967,
+      "top_semantic_score": 0.489059630852881,
       "hits": [
-        {
-          "document_id": "it_act_2000",
-          "provision_id": "72A",
-          "pdf_pages": [
-            28,
-            29
-          ],
-          "score": 25.645904586295437,
-          "provision_match": false,
-          "page_overlap": false
-        },
         {
           "document_id": "it_act_2000",
           "provision_id": "94",
@@ -1490,18 +1891,41 @@
             35,
             36
           ],
-          "score": 19.900658006765877,
+          "score": 0.03128054740957967,
+          "bm25_score": 20.70977300745504,
+          "semantic_score": 0.45338230101713894,
+          "bm25_rank": 2,
+          "semantic_rank": 6,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "8",
+          "provision_id": "33",
           "pdf_pages": [
-            7,
-            8
+            16,
+            17
           ],
-          "score": 19.15974058564656,
+          "score": 0.02938045560996381,
+          "bm25_score": 14.83046250456568,
+          "semantic_score": 0.489059630852881,
+          "bm25_rank": 17,
+          "semantic_rank": 1,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "44",
+          "pdf_pages": [
+            20,
+            21
+          ],
+          "score": 0.028958333333333336,
+          "bm25_score": 15.404116260436469,
+          "semantic_score": 0.4640340445255087,
+          "bm25_rank": 15,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1513,7 +1937,8 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 28.80885568641815,
+      "top_score": 0.03278688524590164,
+      "top_semantic_score": 0.48363041554052216,
       "hits": [
         {
           "document_id": "dpdp_act_2023",
@@ -1521,7 +1946,11 @@
           "pdf_pages": [
             19
           ],
-          "score": 28.80885568641815,
+          "score": 0.03278688524590164,
+          "bm25_score": 29.68566107601461,
+          "semantic_score": 0.48363041554052216,
+          "bm25_rank": 1,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1531,7 +1960,11 @@
           "pdf_pages": [
             5
           ],
-          "score": 18.88561141065613,
+          "score": 0.03128054740957967,
+          "bm25_score": 19.401862675165383,
+          "semantic_score": 0.377792602397861,
+          "bm25_rank": 2,
+          "semantic_rank": 6,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1542,7 +1975,11 @@
             1,
             2
           ],
-          "score": 18.33568095925058,
+          "score": 0.03125763125763126,
+          "bm25_score": 18.388699943132714,
+          "semantic_score": 0.38783417336943676,
+          "bm25_rank": 3,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1554,15 +1991,36 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 15.405235286408116,
+      "top_score": 0.028612012987012988,
+      "top_semantic_score": 0.4389274222571212,
       "hits": [
         {
-          "document_id": "dpdp_rules_2025",
-          "provision_id": "4",
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
           "pdf_pages": [
-            2
+            11,
+            12
           ],
-          "score": 15.405235286408116,
+          "score": 0.028612012987012988,
+          "bm25_score": 8.395812414967388,
+          "semantic_score": 0.4389274222571212,
+          "bm25_rank": 17,
+          "semantic_rank": 4,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "it_intermediary_rules",
+          "provision_id": "16",
+          "pdf_pages": [
+            27,
+            28
+          ],
+          "score": 0.02701252236135957,
+          "bm25_score": 7.722233085323728,
+          "semantic_score": 0.4314226098442093,
+          "bm25_rank": 26,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1572,17 +2030,11 @@
           "pdf_pages": [
             28
           ],
-          "score": 13.862882711065312,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "it_act_2000",
-          "provision_id": "70B",
-          "pdf_pages": [
-            28
-          ],
-          "score": 12.830587849667467,
+          "score": 0.026597524255603883,
+          "bm25_score": 13.809916863498504,
+          "semantic_score": 0.3486667864514063,
+          "bm25_rank": 1,
+          "semantic_rank": 38,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1594,27 +2046,35 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 13.732124896876707,
+      "top_score": 0.03055037313432836,
+      "top_semantic_score": 0.45779480893653496,
       "hits": [
         {
           "document_id": "it_act_2000",
-          "provision_id": "66E",
+          "provision_id": "46",
           "pdf_pages": [
-            24,
-            25
+            20,
+            21
           ],
-          "score": 13.732124896876707,
+          "score": 0.03055037313432836,
+          "bm25_score": 11.994817682051142,
+          "semantic_score": 0.4576395804991263,
+          "bm25_rank": 7,
+          "semantic_rank": 4,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "28",
+          "document_id": "it_act_2000",
+          "provision_id": null,
           "pdf_pages": [
-            14,
-            15
+            5
           ],
-          "score": 12.432395224450499,
+          "score": 0.03036576949620428,
+          "bm25_score": 11.005697790798878,
+          "semantic_score": 0.45779480893653496,
+          "bm25_rank": 9,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
@@ -1622,10 +2082,13 @@
           "document_id": "it_intermediary_rules",
           "provision_id": "3",
           "pdf_pages": [
-            10,
             11
           ],
-          "score": 12.080441283979813,
+          "score": 0.029051670471052088,
+          "bm25_score": 14.76892598800962,
+          "semantic_score": 0.40922284724153996,
+          "bm25_rank": 1,
+          "semantic_rank": 19,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1637,37 +2100,49 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 19.450451130973384,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.6363023985661221,
       "hits": [
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "3",
-          "pdf_pages": [
-            10
-          ],
-          "score": 19.450451130973384,
-          "provision_match": false,
-          "page_overlap": false
-        },
         {
           "document_id": "it_act_2000",
           "provision_id": "43A",
           "pdf_pages": [
-            19,
             20
           ],
-          "score": 16.221919375861532,
+          "score": 0.032266458495966696,
+          "bm25_score": 15.38849879090848,
+          "semantic_score": 0.6363023985661221,
+          "bm25_rank": 3,
+          "semantic_rank": 1,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "40",
+          "provision_id": "2",
           "pdf_pages": [
-            18,
-            19
+            3
           ],
-          "score": 14.938825843053738,
+          "score": 0.03076923076923077,
+          "bm25_score": 14.606866398036207,
+          "semantic_score": 0.4936433824085197,
+          "bm25_rank": 5,
+          "semantic_rank": 5,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": "7",
+          "pdf_pages": [
+            6,
+            7
+          ],
+          "score": 0.026992753623188405,
+          "bm25_score": 12.45806174143247,
+          "semantic_score": 0.47226554087261047,
+          "bm25_rank": 20,
+          "semantic_rank": 9,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1679,7 +2154,8 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 17.378096536018152,
+      "top_score": 0.03252247488101534,
+      "top_semantic_score": 0.4151868373591921,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -1687,27 +2163,39 @@
           "pdf_pages": [
             5
           ],
-          "score": 17.378096536018152,
-          "provision_match": false,
-          "page_overlap": false
-        },
-        {
-          "document_id": "it_intermediary_rules",
-          "provision_id": "15",
-          "pdf_pages": [
-            27
-          ],
-          "score": 13.60835055569827,
+          "score": 0.03252247488101534,
+          "bm25_score": 17.18169116628524,
+          "semantic_score": 0.4151868373591921,
+          "bm25_rank": 1,
+          "semantic_rank": 2,
           "provision_match": false,
           "page_overlap": false
         },
         {
           "document_id": "dpdp_act_2023",
-          "provision_id": "6",
+          "provision_id": "16",
           "pdf_pages": [
-            5
+            11
           ],
-          "score": 12.41657450663523,
+          "score": 0.031009615384615385,
+          "bm25_score": 11.982441400108542,
+          "semantic_score": 0.37141377303474876,
+          "bm25_rank": 5,
+          "semantic_rank": 4,
+          "provision_match": false,
+          "page_overlap": false
+        },
+        {
+          "document_id": "dpdp_act_2023",
+          "provision_id": null,
+          "pdf_pages": [
+            1
+          ],
+          "score": 0.02628900949796472,
+          "bm25_score": 8.349485043642176,
+          "semantic_score": 0.35459643532938956,
+          "bm25_rank": 28,
+          "semantic_rank": 7,
           "provision_match": false,
           "page_overlap": false
         }
@@ -1719,7 +2207,8 @@
       "expected_source": null,
       "expected_provision": null,
       "expected_pages": [],
-      "top_score": 18.257624888302754,
+      "top_score": 0.032266458495966696,
+      "top_semantic_score": 0.5490219963424945,
       "hits": [
         {
           "document_id": "it_act_2000",
@@ -1727,27 +2216,40 @@
           "pdf_pages": [
             31
           ],
-          "score": 18.257624888302754,
+          "score": 0.032266458495966696,
+          "bm25_score": 18.408912391942135,
+          "semantic_score": 0.5490219963424945,
+          "bm25_rank": 1,
+          "semantic_rank": 3,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "27",
+          "document_id": "it_act_2000",
+          "provision_id": "66",
           "pdf_pages": [
-            14
+            23,
+            24
           ],
-          "score": 16.976586094367345,
+          "score": 0.030536130536130537,
+          "bm25_score": 12.634361041363281,
+          "semantic_score": 0.5270729260830349,
+          "bm25_rank": 6,
+          "semantic_rank": 5,
           "provision_match": false,
           "page_overlap": false
         },
         {
-          "document_id": "dpdp_act_2023",
-          "provision_id": "42",
+          "document_id": "it_intermediary_rules",
+          "provision_id": "3",
           "pdf_pages": [
-            19
+            6
           ],
-          "score": 14.805571913402286,
+          "score": 0.030536130536130537,
+          "bm25_score": 13.560226930409707,
+          "semantic_score": 0.5119733933058707,
+          "bm25_rank": 5,
+          "semantic_rank": 6,
           "provision_match": false,
           "page_overlap": false
         }

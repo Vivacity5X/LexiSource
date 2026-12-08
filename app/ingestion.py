@@ -7,11 +7,11 @@ import re
 from pathlib import Path
 
 import pymupdf
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import PROJECT_ROOT, SOURCES
-from app.models import Chunk, Document, Page
+from app.models import Chunk, ChunkEmbedding, Document, Page
 
 
 def _printed_page(text: str) -> str | None:
@@ -54,6 +54,13 @@ def ingest_all(session: Session) -> list[dict[str, object]]:
         if not path.is_file():
             raise FileNotFoundError(f"Source PDF not found: {source.relative_path}")
         page_rows, pdf_metadata, content_hash = extract_pdf(path)
+        session.execute(
+            delete(ChunkEmbedding).where(
+                ChunkEmbedding.chunk_id.in_(
+                    select(Chunk.id).where(Chunk.document_id == source.id)
+                )
+            )
+        )
         session.execute(delete(Chunk).where(Chunk.document_id == source.id))
         session.execute(delete(Page).where(Page.document_id == source.id))
         document = session.get(Document, source.id)

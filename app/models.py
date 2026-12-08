@@ -68,3 +68,11 @@ class Chunk(Base):
     page_end: Mapped[int] = mapped_column(Integer, nullable=False)
     page_numbers: Mapped[list[int]] = mapped_column(JSON, nullable=False)
     split_method: Mapped[str] = mapped_column(String(40), nullable=False)
+
+
+class ChunkEmbedding(Base):
+    __tablename__ = "chunk_embeddings"
+
+    chunk_id: Mapped[int] = mapped_column(ForeignKey("chunks.id", ondelete="CASCADE"), primary_key=True)
+    model_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    vector: Mapped[list[float]] = mapped_column(JSON, nullable=False)

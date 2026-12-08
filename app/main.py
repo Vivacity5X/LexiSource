@@ -6,7 +6,9 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from app.citations import verify_and_format
 from app.db import SessionLocal, engine, init_db
+from app.grounding import grounded_response
 from app.models import Document
 from app.retrieval import search
 
@@ -21,6 +23,10 @@ class SearchRequest(BaseModel):
     query: str = Field(min_length=3, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=20)
     document_id: str | None = None
+
+
+class AskRequest(SearchRequest):
+    """Grounded-answer request; support threshold stays server-controlled."""
 
 
 @app.on_event("startup")
@@ -57,5 +63,32 @@ def search_documents(request: SearchRequest):
     with SessionLocal() as session:
         if request.document_id and session.get(Document, request.document_id) is None:
             raise HTTPException(status_code=404, detail="Unknown document_id")
-        hits = search(session, request.query, request.top_k, request.document_id)
+        try:
+            hits = search(session, request.query, request.top_k, request.document_id)
+            for hit in hits:
+                hit["citation"] = verify_and_format(session, hit)
+                hit["citation_verified"] = True
+        except RuntimeError as error:
+            raise HTTPException(status_code=503, detail=str(error)) from error
+        except ValueError as error:
+            raise HTTPException(status_code=500, detail=f"Citation validation failed: {error}") from error
         return {"query": request.query, "count": len(hits), "results": hits}
+
+
+@app.post("/ask")
+def ask_documents(request: AskRequest):
+    with SessionLocal() as session:
+        if request.document_id and session.get(Document, request.document_id) is None:
+            raise HTTPException(status_code=404, detail="Unknown document_id")
+        try:
+            response = grounded_response(
+                session,
+                request.query,
+                request.top_k,
+                request.document_id,
+            )
+        except RuntimeError as error:
+            raise HTTPException(status_code=503, detail=str(error)) from error
+        except ValueError as error:
+            raise HTTPException(status_code=500, detail=f"Citation validation failed: {error}") from error
+        return {"query": request.query, **response}

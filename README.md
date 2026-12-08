@@ -5,8 +5,8 @@ Local prototype for retrieving cited passages from the supplied Indian IT and da
 ## Current milestone
 
 - Day 1 requirements, source audit, architecture, and checked 40-question evaluation set are in `docs/`.
-- Day 2 builds page-preserving PDF ingestion, legal-aware chunking, BM25 search, and retrieval evaluation.
-- LLM answer generation and the full frontend are outside Day 2.
+- Day 2 adds page-preserving ingestion, section-aware chunking, hybrid BM25/semantic retrieval, verified citations, and grounded extractive answers with refusal.
+- See `docs/day2-report.md` and `docs/day2-evaluation-report.md` for the Day 2 summary and evaluation.
 
 ## Environment
 
@@ -22,10 +22,12 @@ uv run python scripts\evaluate_retrieval.py
 uv run uvicorn app.main:app --reload
 ```
 
-The API exposes `GET /health`, `GET /documents`, and `POST /search`. Search accepts a JSON body such as:
+The first ingestion downloads `sentence-transformers/all-MiniLM-L6-v2`; retrieval then uses the locally cached model. Run `uv run python scripts\ingest.py` again after changing sources or chunking.
+
+The API exposes `GET /health`, `GET /documents`, `POST /search`, and `POST /ask`. Search accepts a JSON body such as:
 
 ```json
 {"query": "What must a Data Fiduciary do after a personal data breach?", "top_k": 3}
 ```
 
-Each hit includes extracted source text, the original filename, provision metadata where verified, one-based physical PDF page numbers, and its BM25 score. See `docs/day2-evaluation-report.md` for measured performance and limitations.
+Each search hit includes extracted source text, the original filename, provision metadata where verified, one-based physical PDF page numbers, and BM25, semantic, and fused scores. `/ask` returns source excerpts with verified citations or refuses and lists the closest sections. It is extractive and does not generate legal advice. See `docs/day2-evaluation-report.md` for measured performance and limitations.

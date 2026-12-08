@@ -9,8 +9,9 @@ from dataclasses import dataclass
 from app.config import PROJECT_ROOT
 from app.models import Page
 
-MAX_CHARS = 2200
+MAX_CHARS = 1600
 MARKER = re.compile(r"(?m)^[ \t]*(?:\d+\s*\[)?(?P<number>\d{1,3}[A-Za-z]?)\.[ \t]+")
+LEGAL_SUBDIVISION = re.compile(r"(?m)^[ \t]*(?:\(\d+\)|\([a-z]{1,2}\)|\([ivxlcdm]+\))[ \t]+", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -102,13 +103,17 @@ def _split_offsets(text: str, absolute_start: int, limit: int = MAX_CHARS) -> li
     while start < len(text):
         end = min(start + limit, len(text))
         if end < len(text):
-            line_break = text.rfind("\n", start + limit // 2, end)
-            if line_break > start:
-                end = line_break + 1
+            legal_cuts = [match.start() for match in LEGAL_SUBDIVISION.finditer(text, start + limit // 2, end)]
+            if legal_cuts:
+                end = legal_cuts[-1]
             else:
-                space = text.rfind(" ", start + limit // 2, end)
-                if space > start:
-                    end = space + 1
+                line_break = text.rfind("\n", start + limit // 2, end)
+                if line_break > start:
+                    end = line_break + 1
+                else:
+                    space = text.rfind(" ", start + limit // 2, end)
+                    if space > start:
+                        end = space + 1
         offsets.append((absolute_start + start, absolute_start + end))
         start = end
     return offsets

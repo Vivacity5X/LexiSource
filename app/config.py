@@ -9,6 +9,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CORPUS_DIR = PROJECT_ROOT / "corpus"
 STORAGE_DIR = PROJECT_ROOT / "storage"
 DATABASE_PATH = STORAGE_DIR / "legal_research.sqlite3"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# In-sample calibration on the Day 1 gold set; adjust only with held-out review.
+DEFAULT_MIN_SEMANTIC_SIMILARITY = 0.5536797693846374
 
 
 @dataclass(frozen=True)

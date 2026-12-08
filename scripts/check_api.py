@@ -9,7 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi import HTTPException
 
-from app.main import SearchRequest, health_check, list_documents, search_documents
+from app.main import (
+    AskRequest,
+    SearchRequest,
+    ask_documents,
+    health_check,
+    list_documents,
+    search_documents,
+)
 
 
 def main() -> None:
@@ -34,7 +41,18 @@ def main() -> None:
             raise
     else:
         raise SystemExit("Unknown document ID should return HTTP 404")
-    print("API handlers validated: health, document listing, cited search, document filtering, and unknown-document handling.")
+
+    supported = ask_documents(AskRequest(query=request.query, top_k=3))
+    if not supported["supported"] or not supported["citations"]:
+        raise SystemExit("Supported /ask query did not return verified citations")
+    refused = ask_documents(
+        AskRequest(query="What lawful bases for processing personal data does the EU GDPR recognize?", top_k=3)
+    )
+    if refused["supported"] or not refused["closest_sections"] or not refused["citations"]:
+        raise SystemExit("Unsupported /ask query did not refuse with closest cited sections")
+    if "minimum_semantic_similarity" in AskRequest.model_fields:
+        raise SystemExit("Clients must not be able to override the support threshold")
+    print("API handlers validated: health, documents, cited search, filtering, unsupported IDs, grounded answers, and refusal.")
 
 
 if __name__ == "__main__":
