@@ -1,17 +1,97 @@
-# Cehpoint: Cited Legal Research Assistant
+# LexiSource
 
-Local prototype for retrieving cited passages from the supplied Indian IT and data protection Acts and Rules. It uses PDF text as the wording and citation authority; supporting XML is used only for verified Act section metadata.
+**A local, citation-first research assistant for Indian IT and data protection law.**
 
-## Current milestone
+LexiSource helps you find relevant passages in a supplied collection of Indian Acts and Rules, inspect the original wording and PDF pages, and keep useful passages together in a printable research thread. It is designed to make source checking easier: each result points back to a passage in an indexed PDF.
 
-- Day 1 requirements, source audit, architecture, and checked 40-question evaluation set are in `docs/`.
-- Day 2 adds page-preserving ingestion, section-aware chunking, hybrid BM25/semantic retrieval, verified citations, and grounded extractive answers with refusal.
-- Day 3 adds a searchable source library and section tree, persistent research threads with pinned citations, and a printable research note.
-- The checked 40-question evaluation set with expected source sections is in `docs/day1-evaluation.json`; the Day 3 report is in `docs/day3-report.md`.
+> **Research aid, not legal advice.** LexiSource retrieves and quotes source text. It does not interpret the law, determine whether a provision is current, or replace review of the official source and advice from a qualified lawyer.
 
-## Environment
+## What you can do
 
-Use Python 3.12 and `uv`. Do not edit PDFs under `corpus/`.
+- Browse four supplied legal PDFs in a searchable library with a section and rule tree.
+- Search using both exact legal terms and meaning-based similarity.
+- Open the retrieved passage with its document, verified section or rule label, and one-based physical PDF page citation.
+- Ask a question and receive relevant source excerpts, or a refusal with the closest indexed sections when the evidence score is below the configured threshold.
+- Create local research threads, save the question and working notes, pin or remove passages, and print the thread or save it as a PDF.
+- Run repeatable source, index, and retrieval checks from the command line.
+
+## Sources included
+
+The indexed corpus contains the PDFs under `corpus/`:
+
+| Source | Supplied version information |
+|---|---|
+| Digital Personal Data Protection Act, 2023 | 2023 enactment PDF |
+| Information Technology Act, 2000 | Supplied PDF; its metadata date is 2018, and currentness has not been established |
+| Digital Personal Data Protection Rules, 2025 | Supplied 2025 Gazette PDF |
+| Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules | Supplied PDF states it is updated as at 10 February 2026 and includes a 26 February 2026 corrigendum |
+
+LexiSource treats PDF text as the wording and citation authority. Structured XML files are used only as supporting section metadata for the two Acts, not as legal text. The source files are included for this project; review the relevant official publication before relying on a result.
+
+## Why this approach
+
+- **Traceable results:** citations are built from indexed document, section, and physical page records. The application checks those records before returning a citation.
+- **Two kinds of retrieval:** BM25 finds matching terms; a local sentence-embedding model helps find related wording. Reciprocal rank fusion combines their ranked results.
+- **Source wording stays visible:** search returns the extracted source passage. `/ask` selects source sentences and attaches citations rather than generating a legal conclusion.
+- **A clear refusal path:** low-scoring questions receive a refusal and the nearest indexed passages to review.
+- **Local and reproducible:** the API, library, SQLite database, and research threads run on your machine. The embedding model is downloaded during the first ingestion and then loaded from the local cache; there is no external LLM API call at query time.
+- **Research stays organized:** threads keep a question, notes, and pinned source passages together for later review or printing.
+
+## How it works
+
+```mermaid
+flowchart LR
+    PDFs[Supplied legal PDFs] --> Extract[PyMuPDF page extraction]
+    Extract --> Chunk[Section-aware chunks with page lineage]
+    Chunk --> Store[(SQLite index)]
+    Chunk --> Vectors[Local sentence embeddings]
+    Vectors --> Store
+    Query[Search question] --> Hybrid[BM25 + semantic ranks]
+    Store --> Hybrid
+    Hybrid --> Verify[Verify document, provision and PDF pages]
+    Verify --> UI[Library and cited results]
+    Verify --> Ask[Extractive answer or refusal]
+    UI --> Thread[Research threads and pinned passages]
+    Ask --> Thread
+```
+
+Ingestion stores each physical PDF page, then splits text at verified legal section or rule boundaries where possible. Each chunk keeps its provision label and page list. Search computes keyword and semantic rankings and combines them with reciprocal rank fusion. The citation layer verifies the referenced chunk, document, section or rule record, and physical PDF pages before displaying a citation.
+
+## Technology stack
+
+| Part | Technology | Role |
+|---|---|---|
+| Language and environment | Python 3.12, `uv` | Dependency management and repeatable commands; `uv` is the preferred workflow for this project |
+| Web service | FastAPI, Uvicorn, Pydantic | Browser pages, JSON API, request validation, and local server |
+| Browser UI | Jinja2 templates, HTML, CSS, vanilla JavaScript | Library tree, search, thread editor, and printable note |
+| PDF extraction | PyMuPDF | Extract text page by page and preserve physical PDF page identity |
+| Database | SQLite, SQLAlchemy | Persist documents, pages, chunks, embeddings, research threads, and pins |
+| Keyword retrieval | `rank-bm25` | Rank passages by lexical overlap |
+| Semantic retrieval | Sentence Transformers, `all-MiniLM-L6-v2` | Create local embeddings to rank passages by semantic similarity |
+| Ranking combination | Reciprocal rank fusion | Combine BM25 and semantic ranks without mixing their raw score scales |
+| Code quality | Ruff | Lint and format checks |
+
+The runtime does not require a hosted database, vector database, or generative AI API. A network connection is needed for the initial Python dependency setup and first embedding-model download unless those dependencies and model weights are already cached.
+
+## Quick start on Windows
+
+### Requirements
+
+- Windows PowerShell
+- Python 3.12
+- [`uv`](https://docs.astral.sh/uv/)
+- Enough disk space for Python dependencies and the local embedding model
+
+### Install and build the local index
+
+Clone the public repository, then move into it:
+
+```powershell
+git clone https://github.com/Vivacity5X/LexiSource.git
+cd LexiSource
+```
+
+From the repository folder, install dependencies and build the local index:
 
 ```powershell
 uv sync
@@ -19,16 +99,126 @@ uv run python scripts\audit_sources.py
 uv run python scripts\ingest.py
 uv run python scripts\validate_index.py
 uv run python scripts\validate_gold_set.py
-uv run python scripts\evaluate_retrieval.py
+```
+
+The first `ingest.py` run downloads `sentence-transformers/all-MiniLM-L6-v2` if it is not already cached, extracts the PDFs, creates section-aware chunks, and stores the index in `storage/legal_research.sqlite3`. The database and model cache are local generated data; the database is excluded from Git. Re-run ingestion after changing a source PDF or chunking behavior.
+
+### Start the app
+
+```powershell
 uv run uvicorn app.main:app --reload
 ```
 
-The first ingestion downloads `sentence-transformers/all-MiniLM-L6-v2`; retrieval then uses the locally cached model. Run `uv run python scripts\ingest.py` again after changing sources or chunking.
+Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the library browser. The API reference is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Keep the terminal running while you use the app; press `Ctrl+C` to stop it.
 
-Open `http://127.0.0.1:8000/` for the library browser. The API exposes `GET /health`, `GET /documents`, `GET /api/library/tree`, `POST /search`, `POST /ask`, and persistent `/api/threads` endpoints. Search accepts a JSON body such as:
+## Using the browser
 
-```json
-{"query": "What must a Data Fiduciary do after a personal data breach?", "top_k": 3}
+1. Expand a document in the left panel to browse its sections or rules. Use **Find a section** to filter the tree.
+2. Select a passage to view its exact extracted text and citation, or use the research box to search across the indexed sources.
+3. Create a research thread. The current search question can be used as the thread question.
+4. Pin useful results to the selected thread. Add or edit the thread question and working notes, then save.
+5. Choose **Print note** to open a clean print view. Use the browser’s print dialog to print or save as PDF.
+
+Threads are stored in the local SQLite database. They are for this local project instance and do not sync between users or machines.
+
+## API examples
+
+The interactive Swagger UI at `/docs` can call all documented endpoints. You can also use PowerShell:
+
+### Search for passages
+
+```powershell
+$body = @{
+  query = "What should a Data Fiduciary tell affected people and the Board after a personal data breach?"
+  top_k = 3
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+  -Uri http://127.0.0.1:8000/search `
+  -ContentType "application/json" `
+  -Body $body | ConvertTo-Json -Depth 8
 ```
 
-Each search hit includes extracted source text, the original filename, provision metadata where verified, one-based physical PDF page numbers, and BM25, semantic, and fused scores. `/ask` returns source excerpts with verified citations or refuses and lists the closest sections. It is extractive and does not generate legal advice. See `docs/day2-evaluation-report.md` for measured performance and limitations.
+### Ask for grounded source wording
+
+```powershell
+$body = @{
+  query = "What should a Data Fiduciary tell affected people and the Board after a personal data breach?"
+  top_k = 3
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+  -Uri http://127.0.0.1:8000/ask `
+  -ContentType "application/json" `
+  -Body $body | ConvertTo-Json -Depth 8
+```
+
+`/ask` returns `supported`, an `answer`, and verified citations. If the query is below the configured support threshold, it returns a refusal and `closest_sections`. The threshold is based on the current evaluation set and is not a probability or a production-validated confidence score.
+
+### Main routes
+
+| Method and path | Purpose |
+|---|---|
+| `GET /` | Open the library browser |
+| `GET /health` | Check that the service and SQLite connection are available |
+| `GET /documents` | List indexed source metadata |
+| `GET /api/library/tree` | Get the source and section tree |
+| `GET /api/library/chunks/{chunk_id}` | Get one passage with its verified citation |
+| `POST /search` | Return ranked source passages and retrieval diagnostics |
+| `POST /ask` | Return relevant source wording or refuse with closest sections |
+| `GET`, `POST /api/threads` | List or create research threads |
+| `GET`, `PATCH`, `DELETE /api/threads/{thread_id}` | Read, update, or delete a thread |
+| `POST /api/threads/{thread_id}/pins` | Pin a verified passage to a thread |
+| `PATCH`, `DELETE /api/threads/{thread_id}/pins/{chunk_id}` | Update or remove a pinned passage |
+| `GET /threads/{thread_id}/print` | Open the printable research note |
+
+Search citations use the original filename, one-based physical PDF page numbers, and a verified section or rule label when available. Printed page labels are not used as a substitute for physical PDF pages.
+
+## Evaluation and checks
+
+The checked 40-question set is in [`docs/day1-evaluation.json`](docs/day1-evaluation.json): 32 answerable questions have an expected source, provision, and PDF page list; 8 unsupported questions have no expected citation. Run:
+
+```powershell
+uv run python scripts\validate_gold_set.py
+uv run python scripts\validate_index.py
+uv run python scripts\evaluate_retrieval.py
+uv run python scripts\check_api.py
+uv run ruff check app scripts
+```
+
+The latest recorded evaluation is in [`docs/day2-evaluation-report.md`](docs/day2-evaluation-report.md). On the current 40-question set, hybrid retrieval found the expected provision in the top three for 30 of 32 answerable questions (93.8%). Top-one provision accuracy was 59.4%, so users should inspect the cited passage and source. The refusal threshold is calibrated on the same set, not held-out data; it refused five answerable items and accepted one unsupported item during that in-sample check. See the report for definitions, failures, and caveats.
+
+Project milestone notes: [Day 2](docs/day2-report.md) · [Day 3](docs/day3-report.md).
+
+## Project layout
+
+```text
+app/
+  main.py             FastAPI routes for health, search, and grounded answers
+  library.py          Library tree, research threads, pins, and print view
+  retrieval.py        BM25 + semantic retrieval and rank fusion
+  grounding.py        Extractive answers and refusal behavior
+  citations.py        Citation validation against the SQLite corpus
+  ingestion.py        PDF page extraction and index persistence
+  chunking.py         Section/rule-aware chunking with page lineage
+  models.py           SQLAlchemy tables
+  templates/          Library page and printable note
+  static/             Browser styles and interactions
+corpus/               Supplied PDFs and supporting structured sources
+docs/                 Requirements, source audit, architecture, reports, and gold set
+scripts/              Ingestion, validation, evaluation, and API-check commands
+storage/              Generated local SQLite index (ignored by Git)
+```
+
+## Scope and limitations
+
+- Search quality is measured on a small 40-question set. The evaluation results are useful diagnostics, not a guarantee that a result is legally relevant or complete.
+- The support threshold was calibrated on that same set. It needs evaluation on new, held-out questions before it can be treated as dependable.
+- `/ask` quotes source sentences; it does not synthesize a legal analysis, resolve conflicting law, or explain how a rule applies to a fact pattern.
+- PDF extraction and section labels have been validated against the supplied files, but legal currency and amendment completeness require separate source review. The supplied IT Act PDF’s version currency is not established.
+- The app has no authentication, multi-user isolation, cloud sync, or production deployment configuration. It is a local single-user prototype.
+- No OCR pass is included. The current supplied PDFs contain extractable text; a scanned or image-only PDF would need additional processing and review.
+
+## License and source rights
+
+No project license is currently included. The supplied legal source files may have their own publication terms; check those terms before redistributing this repository or its corpus.
