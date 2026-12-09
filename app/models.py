@@ -76,3 +76,34 @@ class ChunkEmbedding(Base):
     chunk_id: Mapped[int] = mapped_column(ForeignKey("chunks.id", ondelete="CASCADE"), primary_key=True)
     model_name: Mapped[str] = mapped_column(String(200), nullable=False)
     vector: Mapped[list[float]] = mapped_column(JSON, nullable=False)
+
+
+class ResearchThread(Base):
+    __tablename__ = "research_threads"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    question: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC)
+    )
+
+
+class ThreadPin(Base):
+    __tablename__ = "thread_pins"
+    __table_args__ = (
+        UniqueConstraint("thread_id", "chunk_id", name="uq_thread_chunk_pin"),
+        Index("ix_thread_pins_thread", "thread_id", "id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    thread_id: Mapped[int] = mapped_column(ForeignKey("research_threads.id", ondelete="CASCADE"), nullable=False)
+    chunk_id: Mapped[int] = mapped_column(ForeignKey("chunks.id", ondelete="CASCADE"), nullable=False)
+    note: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    pinned_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )

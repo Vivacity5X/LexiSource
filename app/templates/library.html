@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cehpoint | Legal source library</title>
+  <link rel="stylesheet" href="/static/library.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Cehpoint home"><span class="brand-mark">C</span><span>Cehpoint<small>Indian IT & data protection law</small></span></a>
+    <div class="topbar-meta"><span class="live-dot"></span> Local source library <span class="topbar-divider">•</span> citations resolve to indexed PDFs</div>
+  </header>
+  <main class="workspace">
+    <aside class="panel library-panel">
+      <div class="panel-heading"><div><p class="eyebrow">REFERENCE LIBRARY</p><h1>Sources</h1></div><span id="source-count" class="count-badge">…</span></div>
+      <label class="field-label" for="tree-filter">Find a section</label>
+      <input id="tree-filter" class="text-input" type="search" placeholder="Search Acts, Rules, sections…">
+      <div id="library-tree" class="library-tree" aria-live="polite"><p class="muted">Loading indexed sources…</p></div>
+      <p class="sidebar-foot">Original PDFs remain the source of record. Page numbers refer to physical PDF pages.</p>
+    </aside>
+
+    <section class="research-column">
+      <div class="panel search-panel">
+        <p class="eyebrow">RESEARCH</p>
+        <h2>Search the supplied law</h2>
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="query">Research question</label>
+          <input id="query" class="text-input search-input" type="search" minlength="3" maxlength="1000" placeholder="Ask about a provision, duty, deadline, or right…" required>
+          <button class="button button-primary" type="submit">Search sources <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="search-hint"><span class="hint-icon">⌕</span> Keyword and semantic retrieval <span>·</span> ranked source passages with checked citations</div>
+      </div>
+      <div class="results-heading"><div><p class="eyebrow">SOURCE PASSAGES</p><h2 id="result-title">Browse a section or start a search</h2></div><span id="result-count" class="muted"></span></div>
+      <div id="results" class="results-list" aria-live="polite"><div class="empty-state"><div class="empty-icon">§</div><h3>Your sources, in context</h3><p>Choose a section from the library or search across the indexed Acts and Rules. Pin useful passages to a research thread.</p></div></div>
+    </section>
+
+    <aside class="panel thread-panel">
+      <div class="panel-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Research threads</h2></div><button id="new-thread" class="icon-button" title="Create thread" aria-label="Create a research thread">＋</button></div>
+      <label class="field-label" for="thread-select">Current thread</label>
+      <select id="thread-select" class="text-input"><option value="">No thread selected</option></select>
+      <div id="thread-editor" class="thread-editor hidden">
+        <label class="field-label" for="thread-title">Thread title</label>
+        <input id="thread-title" class="text-input" maxlength="200">
+        <label class="field-label" for="thread-question">Research question</label>
+        <textarea id="thread-question" class="text-input" rows="3" maxlength="4000" placeholder="What are you trying to establish?"></textarea>
+        <label class="field-label" for="thread-notes">Working notes</label>
+        <textarea id="thread-notes" class="text-input notes-input" rows="5" maxlength="20000" placeholder="Add your analysis and follow-up questions…"></textarea>
+        <div class="button-row"><button id="save-thread" class="button button-secondary">Save changes</button><a id="print-thread" class="button button-quiet" target="_blank" rel="noopener">Print note</a></div>
+        <div class="pinned-heading"><h3>Pinned passages</h3><span id="pin-count" class="count-badge">0</span></div>
+        <div id="pinned-passages" class="pinned-list"><p class="muted small">Pin source passages to keep them with this research.</p></div>
+      </div>
+      <div id="no-thread" class="thread-empty"><div class="empty-icon small-icon">↗</div><h3>Keep your research together</h3><p>Create a thread to save a question, working notes, and pinned legal passages in one printable note.</p><button id="create-first-thread" class="button button-secondary">＋ New research thread</button></div>
+      <p class="sidebar-foot">Threads and pins are saved in this local project database.</p>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/library.js" defer></script>
+</body>
+</html>

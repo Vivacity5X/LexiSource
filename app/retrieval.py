@@ -71,6 +71,7 @@ def search(session: Session, query: str, top_k: int = 5, document_id: str | None
                 "document_id": chunk.document_id,
                 "filename": document.filename,
                 "title": document.title,
+                "document_type": document.document_type,
                 "provision_id": chunk.provision_id,
                 "provision_heading": chunk.provision_heading,
                 "text": chunk.source_text,

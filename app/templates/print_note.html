@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ thread.title }} | Cehpoint research note</title>
+  <link rel="stylesheet" href="/static/library.css">
+</head>
+<body class="print-page">
+  <main class="print-note">
+    <div class="print-actions"><a href="/">← Return to library</a><button class="button button-primary" onclick="window.print()">Print / Save as PDF</button></div>
+    <header class="note-header"><p class="eyebrow">CEHPOINT · RESEARCH NOTE</p><h1>{{ thread.title }}</h1><p class="note-date">Updated {{ thread.updated_at.strftime('%d %b %Y, %H:%M UTC') if thread.updated_at else '' }}</p></header>
+    {% if thread.question %}<section class="note-section"><h2>Research question</h2><p class="note-prewrap">{{ thread.question }}</p></section>{% endif %}
+    {% if thread.notes %}<section class="note-section"><h2>Working notes</h2><p class="note-prewrap">{{ thread.notes }}</p></section>{% endif %}
+    <section class="note-section"><h2>Saved source passages</h2>
+      {% if thread.pins %}
+        {% for pin in thread.pins %}<article class="note-source"><h3>{% if pin.provision_id %}{{ 'Section' if pin.document_id in ['dpdp_act_2023', 'it_act_2000'] else 'Rule' }} {{ pin.provision_id }}{% else %}Source passage{% endif %}{% if pin.provision_heading %} · {{ pin.provision_heading }}{% endif %}</h3><p class="note-citation">{{ pin.citation }}</p><blockquote>{{ pin.text }}</blockquote>{% if pin.note %}<p class="note-prewrap pin-note"><strong>Research note:</strong> {{ pin.note }}</p>{% endif %}</article>{% endfor %}
+      {% else %}<p>No passages have been pinned to this thread.</p>{% endif %}
+    </section>
+    <footer class="note-footer">Citations identify the source PDF and physical page. Check the cited source before relying on a passage.</footer>
+  </main>
+</body>
+</html>

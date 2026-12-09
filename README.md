@@ -6,7 +6,8 @@ Local prototype for retrieving cited passages from the supplied Indian IT and da
 
 - Day 1 requirements, source audit, architecture, and checked 40-question evaluation set are in `docs/`.
 - Day 2 adds page-preserving ingestion, section-aware chunking, hybrid BM25/semantic retrieval, verified citations, and grounded extractive answers with refusal.
-- See `docs/day2-report.md` and `docs/day2-evaluation-report.md` for the Day 2 summary and evaluation.
+- Day 3 adds a searchable source library and section tree, persistent research threads with pinned citations, and a printable research note.
+- The checked 40-question evaluation set with expected source sections is in `docs/day1-evaluation.json`; the Day 3 report is in `docs/day3-report.md`.
 
 ## Environment
 
@@ -24,7 +25,7 @@ uv run uvicorn app.main:app --reload
 
 The first ingestion downloads `sentence-transformers/all-MiniLM-L6-v2`; retrieval then uses the locally cached model. Run `uv run python scripts\ingest.py` again after changing sources or chunking.
 
-The API exposes `GET /health`, `GET /documents`, `POST /search`, and `POST /ask`. Search accepts a JSON body such as:
+Open `http://127.0.0.1:8000/` for the library browser. The API exposes `GET /health`, `GET /documents`, `GET /api/library/tree`, `POST /search`, `POST /ask`, and persistent `/api/threads` endpoints. Search accepts a JSON body such as:
 
 ```json
 {"query": "What must a Data Fiduciary do after a personal data breach?", "top_k": 3}

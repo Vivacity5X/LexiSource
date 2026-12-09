@@ -9,6 +9,7 @@ from sqlalchemy import select
 from app.citations import verify_and_format
 from app.db import SessionLocal, engine, init_db
 from app.grounding import grounded_response
+from app.library import mount_library
 from app.models import Document
 from app.retrieval import search
 
@@ -17,6 +18,7 @@ app = FastAPI(
     description="Local retrieval over supplied Indian IT and data protection legal PDFs",
     version="0.2.0",
 )
+mount_library(app)
 
 
 class SearchRequest(BaseModel):
