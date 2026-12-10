@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ thread.title }} | Cehpoint research note</title>
+  <title>{{ thread.title }} | LexiSource research note</title>
   <link rel="stylesheet" href="/static/library.css">
 </head>
 <body class="print-page">
   <main class="print-note">
     <div class="print-actions"><a href="/">← Return to library</a><button class="button button-primary" onclick="window.print()">Print / Save as PDF</button></div>
-    <header class="note-header"><p class="eyebrow">CEHPOINT · RESEARCH NOTE</p><h1>{{ thread.title }}</h1><p class="note-date">Updated {{ thread.updated_at.strftime('%d %b %Y, %H:%M UTC') if thread.updated_at else '' }}</p></header>
+    <header class="note-header"><p class="eyebrow">LEXISOURCE · RESEARCH NOTE</p><h1>{{ thread.title }}</h1><p class="note-date">Updated {{ thread.updated_at.strftime('%d %b %Y, %H:%M UTC') if thread.updated_at else '' }}</p></header>
     {% if thread.question %}<section class="note-section"><h2>Research question</h2><p class="note-prewrap">{{ thread.question }}</p></section>{% endif %}
     {% if thread.notes %}<section class="note-section"><h2>Working notes</h2><p class="note-prewrap">{{ thread.notes }}</p></section>{% endif %}
     <section class="note-section"><h2>Saved source passages</h2>

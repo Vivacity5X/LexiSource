@@ -264,6 +264,13 @@ async function initialize() {
   $("#new-thread").addEventListener("click", createThread);
   $("#create-first-thread").addEventListener("click", createThread);
   $("#save-thread").addEventListener("click", saveThread);
+  $("#logout").addEventListener("click", async () => {
+    try {
+      await api("/api/logout", { method: "POST" });
+      localStorage.removeItem("cehpoint-active-thread");
+      window.location.assign("/login");
+    } catch (error) { showError(error); }
+  });
   try {
     const [library] = await Promise.all([api("/api/library/tree"), loadThreads()]);
     state.documents = library.documents;

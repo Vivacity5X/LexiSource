@@ -9,7 +9,7 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -29,15 +29,33 @@ class ThreadCreate(BaseModel):
     question: str = Field(default="", max_length=4000)
     notes: str = Field(default="", max_length=20000)
 
+    @field_validator("title")
+    @classmethod
+    def title_must_not_be_blank(cls, value: str) -> str:
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError("title cannot be blank")
+        return normalized
+
 
 class ThreadUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
     question: str | None = Field(default=None, max_length=4000)
     notes: str | None = Field(default=None, max_length=20000)
 
+    @field_validator("title")
+    @classmethod
+    def optional_title_must_not_be_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError("title cannot be blank")
+        return normalized
+
 
 class PinCreate(BaseModel):
-    chunk_id: int
+    chunk_id: int = Field(gt=0)
     note: str = Field(default="", max_length=4000)
 
 
@@ -183,9 +201,7 @@ def list_threads():
 @router.post("/api/threads", status_code=201)
 def create_thread(request: ThreadCreate):
     with SessionLocal() as session:
-        thread = ResearchThread(title=request.title.strip(), question=request.question.strip(), notes=request.notes)
-        if not thread.title:
-            raise HTTPException(status_code=422, detail="Thread title cannot be blank")
+        thread = ResearchThread(title=request.title, question=request.question.strip(), notes=request.notes)
         session.add(thread)
         session.commit()
         session.refresh(thread)
@@ -205,10 +221,6 @@ def update_thread(thread_id: int, request: ThreadUpdate):
         for field in ("title", "question", "notes"):
             value = getattr(request, field)
             if value is not None:
-                if field == "title":
-                    value = value.strip()
-                    if not value:
-                        raise HTTPException(status_code=422, detail="Thread title cannot be blank")
                 setattr(thread, field, value)
         session.commit()
         session.refresh(thread)

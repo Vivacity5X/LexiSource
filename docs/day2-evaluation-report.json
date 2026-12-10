@@ -10,6 +10,19 @@
     "provision_accuracy_at_3": 0.9375,
     "citation_page_accuracy_at_1": 0.65625,
     "citation_page_accuracy_at_3": 1.0,
+    "citation_accuracy_at_1": 0.5625,
+    "citation_accuracy_at_3": 0.9375,
+    "overall_refusal_rate": 0.3,
+    "unsupported_refusal_rate": 0.875,
+    "supported_false_refusal_rate": 0.15625,
+    "unsupported_acceptance_rate": 0.125,
+    "refusal_counts": {
+      "all_refused": 12,
+      "supported_refused": 5,
+      "unsupported_refused": 7,
+      "unsupported_total": 8,
+      "supported_total": 32
+    },
     "unsupported_top_semantic_score_mean": 0.5005308769102941,
     "calibration_only_semantic_threshold": {
       "threshold": 0.5536797693846374,
@@ -22,6 +35,7 @@
   "questions": [
     {
       "id": "DPDP-ACT-01",
+      "question": "When does the DPDP Act apply to digital personal data processed outside India, and what processing is excluded?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 3",
@@ -45,7 +59,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -59,7 +74,8 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -73,12 +89,14 @@
           "bm25_rank": 4,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-02",
+      "question": "What grounds allow a person to lawfully process a Data Principal's personal data?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 4",
@@ -100,7 +118,8 @@
           "bm25_rank": 10,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -114,7 +133,8 @@
           "bm25_rank": 1,
           "semantic_rank": 10,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -128,12 +148,14 @@
           "bm25_rank": 6,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-03",
+      "question": "What information should a Data Fiduciary provide before asking someone to consent to processing?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 5",
@@ -156,7 +178,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -171,7 +194,8 @@
           "bm25_rank": 2,
           "semantic_rank": 6,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -185,12 +209,14 @@
           "bm25_rank": 6,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-04",
+      "question": "What qualities must consent have, and how easily should withdrawal be possible?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 6",
@@ -214,7 +240,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -228,7 +255,8 @@
           "bm25_rank": 2,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -242,12 +270,14 @@
           "bm25_rank": 9,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-05",
+      "question": "What general duties do Data Fiduciaries have regarding processors, security, breaches, and erasure?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 8",
@@ -271,7 +301,8 @@
           "bm25_rank": 2,
           "semantic_rank": 11,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -286,7 +317,8 @@
           "bm25_rank": 9,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -300,12 +332,14 @@
           "bm25_rank": 4,
           "semantic_rank": 15,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-06",
+      "question": "What safeguards are required before processing a child's personal data, and which child-directed practices are restricted?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "section 9",
@@ -327,7 +361,8 @@
           "bm25_rank": 3,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -341,7 +376,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -355,12 +391,14 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-ACT-07",
+      "question": "What rights can Data Principals exercise concerning access, correction or erasure, grievances, and nomination?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "sections 11–14",
@@ -384,7 +422,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -399,7 +438,8 @@
           "bm25_rank": 1,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -413,12 +453,14 @@
           "bm25_rank": 5,
           "semantic_rank": 2,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "DPDP-ACT-08",
+      "question": "How does the Act treat transfers of personal data outside India and situations where its provisions do not apply?",
       "answerable": true,
       "expected_source": "dpdp_act_2023",
       "expected_provision": "sections 16–17",
@@ -441,7 +483,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -455,7 +498,8 @@
           "bm25_rank": 2,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -469,12 +513,14 @@
           "bm25_rank": 6,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-01",
+      "question": "How must a notice be presented and what should it say so a person can give specific and informed consent?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 3",
@@ -497,7 +543,8 @@
           "bm25_rank": 9,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -511,7 +558,8 @@
           "bm25_rank": 8,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -525,12 +573,14 @@
           "bm25_rank": 4,
           "semantic_rank": 14,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-02",
+      "question": "What process applies when a person seeks registration to manage consent on behalf of Data Principals?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 4",
@@ -553,7 +603,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -567,7 +618,8 @@
           "bm25_rank": 1,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -582,12 +634,14 @@
           "bm25_rank": 6,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-03",
+      "question": "Which minimum security measures and log-retention period apply to personal data safeguards?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 6",
@@ -609,7 +663,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -623,7 +678,8 @@
           "bm25_rank": 2,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -637,12 +693,14 @@
           "bm25_rank": 7,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-04",
+      "question": "What should a Data Fiduciary tell affected people and the Board after learning of a personal data breach?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 7",
@@ -664,7 +722,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -678,7 +737,8 @@
           "bm25_rank": 3,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -693,12 +753,14 @@
           "bm25_rank": 5,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-05",
+      "question": "When should a Data Fiduciary erase data after its purpose is completed, and how long must processing logs be retained?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 8",
@@ -720,7 +782,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -734,7 +797,8 @@
           "bm25_rank": 1,
           "semantic_rank": 2,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -749,12 +813,14 @@
           "bm25_rank": 3,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-06",
+      "question": "What contact details must Data Fiduciaries publish so people can ask about processing of their data?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 9",
@@ -776,7 +842,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -790,7 +857,8 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -805,12 +873,14 @@
           "bm25_rank": 4,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "DPDP-RULES-07",
+      "question": "How should a Data Fiduciary verify that an adult giving consent for a child's data is the child's parent?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 10",
@@ -833,7 +903,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -848,7 +919,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -862,12 +934,14 @@
           "bm25_rank": 4,
           "semantic_rank": 6,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "DPDP-RULES-08",
+      "question": "How should a Data Fiduciary verify that a guardian has authority to consent for a person with disability?",
       "answerable": true,
       "expected_source": "dpdp_rules_2025",
       "expected_provision": "rule 11",
@@ -890,7 +964,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -904,7 +979,8 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_rules_2025",
@@ -919,12 +995,14 @@
           "bm25_rank": 8,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-01",
+      "question": "When can an electronic record satisfy a legal requirement that information be in writing?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 4",
@@ -946,7 +1024,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -960,7 +1039,8 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_act_2000",
@@ -975,12 +1055,14 @@
           "bm25_rank": 7,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-02",
+      "question": "What actions can make a person liable to compensate someone for damage to a computer resource or its data?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 43",
@@ -1003,7 +1085,8 @@
           "bm25_rank": 1,
           "semantic_rank": 2,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_act_2000",
@@ -1018,7 +1101,8 @@
           "bm25_rank": 5,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -1033,12 +1117,14 @@
           "bm25_rank": 4,
           "semantic_rank": 9,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "IT-ACT-03",
+      "question": "What does the supplied IT Act PDF say about a company that negligently fails to protect sensitive personal data and causes loss?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 43A in supplied PDF version",
@@ -1062,7 +1148,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1076,7 +1163,8 @@
           "bm25_rank": 2,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1091,12 +1179,14 @@
           "bm25_rank": 4,
           "semantic_rank": 7,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-04",
+      "question": "What use of another person's electronic signature, password, or unique identification feature is treated as identity theft?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 66C",
@@ -1118,7 +1208,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_act_2000",
@@ -1132,7 +1223,8 @@
           "bm25_rank": 2,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -1147,12 +1239,14 @@
           "bm25_rank": 8,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-05",
+      "question": "What computer-based conduct amounts to cheating by personation?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 66D",
@@ -1174,7 +1268,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1188,7 +1283,8 @@
           "bm25_rank": 13,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -1202,12 +1298,14 @@
           "bm25_rank": 6,
           "semantic_rank": 11,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-06",
+      "question": "What privacy violation involving the image of a person's private area is addressed by the IT Act?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 66E",
@@ -1231,7 +1329,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1245,7 +1344,8 @@
           "bm25_rank": 3,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1260,12 +1360,14 @@
           "bm25_rank": 14,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-07",
+      "question": "For what public-interest grounds may the Central Government order information to be blocked?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 69A",
@@ -1288,7 +1390,8 @@
           "bm25_rank": 2,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -1302,7 +1405,8 @@
           "bm25_rank": 1,
           "semantic_rank": 7,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1317,12 +1421,14 @@
           "bm25_rank": 4,
           "semantic_rank": 11,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-ACT-08",
+      "question": "When may an intermediary avoid liability for third-party information, and what conduct can remove that protection?",
       "answerable": true,
       "expected_source": "it_act_2000",
       "expected_provision": "section 79",
@@ -1344,7 +1450,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_act_2000",
@@ -1358,7 +1465,8 @@
           "bm25_rank": 2,
           "semantic_rank": 2,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1372,12 +1480,14 @@
           "bm25_rank": 8,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-01",
+      "question": "How must an intermediary communicate its terms, privacy policy, and user agreement to users?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 3(1)(b)",
@@ -1399,7 +1509,8 @@
           "bm25_rank": 2,
           "semantic_rank": 3,
           "provision_match": true,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1413,7 +1524,8 @@
           "bm25_rank": 4,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1427,12 +1539,14 @@
           "bm25_rank": 5,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "IT-RULES-02",
+      "question": "How often must an intermediary remind users about its terms and the consequences of non-compliance?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 3(1)(c)",
@@ -1454,7 +1568,8 @@
           "bm25_rank": 1,
           "semantic_rank": 8,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1468,7 +1583,8 @@
           "bm25_rank": 12,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1482,12 +1598,14 @@
           "bm25_rank": 7,
           "semantic_rank": 9,
           "provision_match": true,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-03",
+      "question": "What response is required when an intermediary becomes aware of certain violating synthetic media?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 3(1)(cb)",
@@ -1509,7 +1627,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1523,7 +1642,8 @@
           "bm25_rank": 3,
           "semantic_rank": 6,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1538,12 +1658,14 @@
           "bm25_rank": 5,
           "semantic_rank": 18,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-04",
+      "question": "What verification process applies before an intermediary makes an online game available to users?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 4A",
@@ -1569,7 +1691,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1583,7 +1706,8 @@
           "bm25_rank": 3,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1597,12 +1721,14 @@
           "bm25_rank": 6,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "IT-RULES-05",
+      "question": "What can happen to an intermediary's safe-harbour protection if it fails to follow the intermediary rules?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 7",
@@ -1624,7 +1750,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1638,7 +1765,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1652,12 +1780,14 @@
           "bm25_rank": 6,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-06",
+      "question": "What are the acknowledgement and decision deadlines for a grievance about a publisher's content?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 10",
@@ -1679,7 +1809,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1693,7 +1824,8 @@
           "bm25_rank": 4,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1707,12 +1839,14 @@
           "bm25_rank": 2,
           "semantic_rank": 10,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-07",
+      "question": "What grievance redressal arrangements must a publisher make available to users?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 11",
@@ -1734,7 +1868,8 @@
           "bm25_rank": 2,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1748,7 +1883,8 @@
           "bm25_rank": 1,
           "semantic_rank": 4,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1762,12 +1898,14 @@
           "bm25_rank": 3,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "IT-RULES-08",
+      "question": "How often must publishers make information about grievances and their disposition public?",
       "answerable": true,
       "expected_source": "it_intermediary_rules",
       "expected_provision": "rule 19",
@@ -1789,7 +1927,8 @@
           "bm25_rank": 2,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1803,7 +1942,8 @@
           "bm25_rank": 6,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -1818,12 +1958,14 @@
           "bm25_rank": 9,
           "semantic_rank": 1,
           "provision_match": true,
-          "page_overlap": true
+          "page_overlap": true,
+          "citation_match": true
         }
       ]
     },
     {
       "id": "UNSUPPORTED-01",
+      "question": "What lawful bases for processing personal data does the EU GDPR recognize?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -1843,7 +1985,8 @@
           "bm25_rank": 3,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1857,7 +2000,8 @@
           "bm25_rank": 1,
           "semantic_rank": 11,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1871,12 +2015,14 @@
           "bm25_rank": 7,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-02",
+      "question": "What remedies does the Indian Contract Act provide for breach of a commercial contract?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -1897,7 +2043,8 @@
           "bm25_rank": 2,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1912,7 +2059,8 @@
           "bm25_rank": 17,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1927,12 +2075,14 @@
           "bm25_rank": 15,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-03",
+      "question": "On what exact date did the Central Government bring the DPDP Act into force by notification?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -1952,7 +2102,8 @@
           "bm25_rank": 1,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -1966,7 +2117,8 @@
           "bm25_rank": 2,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -1981,12 +2133,14 @@
           "bm25_rank": 3,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-04",
+      "question": "What deadline do CERT-In directions set for reporting a cybersecurity incident?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -2007,7 +2161,8 @@
           "bm25_rank": 17,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -2022,7 +2177,8 @@
           "bm25_rank": 26,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -2036,12 +2192,14 @@
           "bm25_rank": 1,
           "semantic_rank": 38,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-05",
+      "question": "What are the current Indian Supreme Court's reasons for holding IT Act section 66A unconstitutional?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -2062,7 +2220,8 @@
           "bm25_rank": 7,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -2076,7 +2235,8 @@
           "bm25_rank": 9,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -2090,12 +2250,14 @@
           "bm25_rank": 1,
           "semantic_rank": 19,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-06",
+      "question": "Which types of sensitive personal data are prescribed under the 2011 SPDI Rules?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -2115,7 +2277,8 @@
           "bm25_rank": 3,
           "semantic_rank": 1,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -2129,7 +2292,8 @@
           "bm25_rank": 5,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -2144,12 +2308,14 @@
           "bm25_rank": 20,
           "semantic_rank": 9,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-07",
+      "question": "Does the United States currently appear on an approved country list for DPDP Act data transfers?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -2169,7 +2335,8 @@
           "bm25_rank": 1,
           "semantic_rank": 2,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -2183,7 +2350,8 @@
           "bm25_rank": 5,
           "semantic_rank": 4,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "dpdp_act_2023",
@@ -2197,12 +2365,14 @@
           "bm25_rank": 28,
           "semantic_rank": 7,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     },
     {
       "id": "UNSUPPORTED-08",
+      "question": "What penalty does the Copyright Act impose for online copyright infringement?",
       "answerable": false,
       "expected_source": null,
       "expected_provision": null,
@@ -2222,7 +2392,8 @@
           "bm25_rank": 1,
           "semantic_rank": 3,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_act_2000",
@@ -2237,7 +2408,8 @@
           "bm25_rank": 6,
           "semantic_rank": 5,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         },
         {
           "document_id": "it_intermediary_rules",
@@ -2251,7 +2423,8 @@
           "bm25_rank": 5,
           "semantic_rank": 6,
           "provision_match": false,
-          "page_overlap": false
+          "page_overlap": false,
+          "citation_match": false
         }
       ]
     }

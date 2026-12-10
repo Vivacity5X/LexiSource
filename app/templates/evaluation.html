@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation | LexiSource</title>
+  <link rel="stylesheet" href="/static/library.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">L</span><span>LexiSource<small>Evaluation dashboard</small></span></a>
+    <div class="topbar-meta"><a class="topbar-link" href="/">← Library</a><button id="logout" class="topbar-logout" type="button">Sign out</button></div>
+  </header>
+  <main class="evaluation-page">
+    <div class="evaluation-heading"><div><p class="eyebrow">RETRIEVAL QUALITY</p><h1>Evaluation dashboard</h1><p class="muted">Citation accuracy and refusal behavior on the checked evaluation set.</p></div><button id="refresh-evaluation" class="button button-secondary">Refresh results</button></div>
+    <div id="evaluation-status" class="evaluation-status">Loading evaluation data…</div>
+    <section id="metric-grid" class="metric-grid hidden" aria-live="polite"></section>
+    <section id="evaluation-details" class="panel evaluation-details hidden">
+      <div class="panel-heading"><div><p class="eyebrow">QUESTION-LEVEL REVIEW</p><h2>Expected provisions and retrieval outcomes</h2></div><span id="dataset-count" class="count-badge"></span></div>
+      <p id="evaluation-caveat" class="evaluation-caveat"></p>
+      <div class="table-scroll"><table class="evaluation-table"><thead><tr><th>Question</th><th>Expected provision</th><th>Top result</th><th>Decision</th></tr></thead><tbody id="question-rows"></tbody></table></div>
+    </section>
+  </main>
+  <script src="/static/evaluation.js" defer></script>
+</body>
+</html>

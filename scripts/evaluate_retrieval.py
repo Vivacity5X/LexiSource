@@ -68,7 +68,12 @@ def main() -> None:
                     and hit["provision_id"] in ids
                 )
                 hit["expected_page_overlap"] = bool(
-                    item["answerable"] and set(hit["pdf_pages"]).intersection(item["expected_pages"])
+                    item["answerable"]
+                    and hit["document_id"] == item["expected_source"]
+                    and set(hit["pdf_pages"]).intersection(item["expected_pages"])
+                )
+                hit["expected_citation_match"] = bool(
+                    hit["expected_provision_match"] and hit["expected_page_overlap"]
                 )
             top_score = hits[0]["score"] if hits else 0.0
             top_semantic_score = max((hit["semantic_score"] for hit in hits), default=-1.0)
@@ -76,6 +81,7 @@ def main() -> None:
             rows.append(
                 {
                     "id": item["id"],
+                    "question": item["question"],
                     "answerable": item["answerable"],
                     "expected_source": item["expected_source"],
                     "expected_provision": item["expected_provision"],
@@ -94,6 +100,7 @@ def main() -> None:
                             "semantic_rank": hit["semantic_rank"],
                             "provision_match": hit["expected_provision_match"],
                             "page_overlap": hit["expected_page_overlap"],
+                            "citation_match": hit["expected_citation_match"],
                         }
                         for hit in hits
                     ],
@@ -116,6 +123,11 @@ def main() -> None:
     threshold = balanced_threshold(
         [(row["answerable"], row["top_semantic_score"]) for row in rows]
     )
+    refused_rows = [
+        row for row in rows if row["top_semantic_score"] < threshold["threshold"]
+    ]
+    supported_refusals = [row for row in refused_rows if row["answerable"]]
+    unsupported_refusals = [row for row in refused_rows if not row["answerable"]]
     metrics = {
         "answerable_questions": len(answerable),
         "unsupported_questions": len(unsupported),
@@ -127,6 +139,19 @@ def main() -> None:
         "provision_accuracy_at_3": metric(supported_rows, lambda row: any(hit["provision_match"] for hit in row["hits"])),
         "citation_page_accuracy_at_1": metric(supported_rows, lambda row: bool(row["hits"] and row["hits"][0]["page_overlap"])),
         "citation_page_accuracy_at_3": metric(supported_rows, lambda row: any(hit["page_overlap"] for hit in row["hits"])),
+        "citation_accuracy_at_1": metric(supported_rows, lambda row: bool(row["hits"] and row["hits"][0]["citation_match"])),
+        "citation_accuracy_at_3": metric(supported_rows, lambda row: any(hit["citation_match"] for hit in row["hits"])),
+        "overall_refusal_rate": len(refused_rows) / len(rows) if rows else 0.0,
+        "unsupported_refusal_rate": len(unsupported_refusals) / len(unsupported_rows) if unsupported_rows else 0.0,
+        "supported_false_refusal_rate": len(supported_refusals) / len(supported_rows) if supported_rows else 0.0,
+        "unsupported_acceptance_rate": (len(unsupported_rows) - len(unsupported_refusals)) / len(unsupported_rows) if unsupported_rows else 0.0,
+        "refusal_counts": {
+            "all_refused": len(refused_rows),
+            "supported_refused": len(supported_refusals),
+            "unsupported_refused": len(unsupported_refusals),
+            "unsupported_total": len(unsupported_rows),
+            "supported_total": len(supported_rows),
+        },
         "unsupported_top_semantic_score_mean": sum(row["top_semantic_score"] for row in unsupported_rows) / len(unsupported_rows) if unsupported_rows else 0.0,
         "calibration_only_semantic_threshold": threshold,
         "threshold_caveat": "Threshold is fitted on this same 40-item gold set; it is a calibration diagnostic, not independent validation.",

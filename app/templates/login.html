@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | LexiSource</title>
+  <link rel="stylesheet" href="/static/library.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand" href="/login"><span class="brand-mark">L</span><span>LexiSource<small>Local legal research library</small></span></a>
+    <p class="eyebrow">PRIVATE WORKSPACE</p>
+    <h1>Sign in to continue</h1>
+    <p class="login-copy">Use the local credentials created during setup. Your research threads stay in this project’s SQLite database.</p>
+    <form id="login-form">
+      <label class="field-label" for="username">Username</label>
+      <input class="text-input" id="username" name="username" autocomplete="username" maxlength="80" required>
+      <label class="field-label" for="password">Password</label>
+      <input class="text-input" id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <button id="login-submit" class="button button-primary login-submit" type="submit">Sign in</button>
+    </form>
+    <p class="login-foot">Local single-user prototype · session expires after 8 hours</p>
+  </main>
+  <script>
+    document.querySelector("#login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.querySelector("#login-submit");
+      const error = document.querySelector("#login-error");
+      button.disabled = true;
+      error.textContent = "";
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.querySelector("#username").value,
+            password: document.querySelector("#password").value
+          })
+        });
+        if (!response.ok) {
+          const body = await response.json();
+          const detail = Array.isArray(body.detail)
+            ? body.detail.map((item) => item.msg).join(" ")
+            : body.detail;
+          throw new Error(detail || "Unable to sign in.");
+        }
+        window.location.assign("/");
+      } catch (problem) {
+        error.textContent = problem.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

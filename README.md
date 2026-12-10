@@ -13,6 +13,7 @@ LexiSource helps you find relevant passages in a supplied collection of Indian A
 - Open the retrieved passage with its document, verified section or rule label, and one-based physical PDF page citation.
 - Ask a question and receive relevant source excerpts, or a refusal with the closest indexed sections when the evidence score is below the configured threshold.
 - Create local research threads, save the question and working notes, pin or remove passages, and print the thread or save it as a PDF.
+- Sign in to the local single-user workspace and review citation accuracy and refusal metrics on the evaluation dashboard.
 - Run repeatable source, index, and retrieval checks from the command line.
 
 ## Sources included
@@ -91,17 +92,15 @@ git clone https://github.com/Vivacity5X/LexiSource.git
 cd LexiSource
 ```
 
-From the repository folder, install dependencies and build the local index:
+From the repository folder, run the installer:
 
 ```powershell
-uv sync
-uv run python scripts\audit_sources.py
-uv run python scripts\ingest.py
-uv run python scripts\validate_index.py
-uv run python scripts\validate_gold_set.py
+.\install.ps1
 ```
 
-The first `ingest.py` run downloads `sentence-transformers/all-MiniLM-L6-v2` if it is not already cached, extracts the PDFs, creates section-aware chunks, and stores the index in `storage/legal_research.sqlite3`. The database and model cache are local generated data; the database is excluded from Git. Re-run ingestion after changing a source PDF or chunking behavior.
+The installer uses `uv` to install dependencies, configures local login credentials, audits the included PDFs, builds the index if the local database is absent, validates the corpus, generates evaluation data, and runs the test and lint checks. If a database already exists, it validates that index and reuses it; if the existing index is invalid, the installer stops instead of overwriting it. Install `uv` first if it is not available in PowerShell. The first ingestion downloads `sentence-transformers/all-MiniLM-L6-v2` if it is not already cached. This can take a while because the Python dependencies and model weights are downloaded.
+
+On first setup, the installer creates a local username and a random password, then prints them in the terminal. Save the password. It is stored in the Git-ignored `.env` file. If credentials were already configured, the installer does not print the existing password. The generated SQLite index is stored at `storage/legal_research.sqlite3` and is also ignored by Git. If you change a source PDF or the chunking logic, back up any research threads first, then rebuild the index with `uv run python scripts\ingest.py` and regenerate evaluation data.
 
 ### Start the app
 
@@ -109,7 +108,7 @@ The first `ingest.py` run downloads `sentence-transformers/all-MiniLM-L6-v2` if 
 uv run uvicorn app.main:app --reload
 ```
 
-Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the library browser. The API reference is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Keep the terminal running while you use the app; press `Ctrl+C` to stop it.
+Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/), sign in with the local credentials from setup, and use the library. Open [http://127.0.0.1:8000/evaluation](http://127.0.0.1:8000/evaluation) to review evaluation metrics. The API reference is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs); sign in first to use protected endpoints. Keep the terminal running while you use the app; press `Ctrl+C` to stop it.
 
 ## Using the browser
 
@@ -118,12 +117,30 @@ Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the library brows
 3. Create a research thread. The current search question can be used as the thread question.
 4. Pin useful results to the selected thread. Add or edit the thread question and working notes, then save.
 5. Choose **Print note** to open a clean print view. Use the browser’s print dialog to print or save as PDF.
+6. Choose **Evaluation** in the top bar to see exact citation accuracy and refusal outcomes for the checked question set.
 
 Threads are stored in the local SQLite database. They are for this local project instance and do not sync between users or machines.
 
 ## API examples
 
-The interactive Swagger UI at `/docs` can call all documented endpoints. You can also use PowerShell:
+The interactive Swagger UI at `/docs` can call all documented endpoints after you sign in through the browser. For PowerShell, first create a cookie session:
+
+```powershell
+$password = Read-Host "Local LexiSource password"
+$loginBody = @{
+  username = "admin"
+  password = $password
+} | ConvertTo-Json
+$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+
+Invoke-RestMethod -Method Post `
+  -Uri http://127.0.0.1:8000/api/login `
+  -ContentType "application/json" `
+  -Body $loginBody `
+  -WebSession $session
+```
+
+Keep the returned `$session` variable for the following calls.
 
 ### Search for passages
 
@@ -136,7 +153,8 @@ $body = @{
 Invoke-RestMethod -Method Post `
   -Uri http://127.0.0.1:8000/search `
   -ContentType "application/json" `
-  -Body $body | ConvertTo-Json -Depth 8
+  -Body $body `
+  -WebSession $session | ConvertTo-Json -Depth 8
 ```
 
 ### Ask for grounded source wording
@@ -150,7 +168,8 @@ $body = @{
 Invoke-RestMethod -Method Post `
   -Uri http://127.0.0.1:8000/ask `
   -ContentType "application/json" `
-  -Body $body | ConvertTo-Json -Depth 8
+  -Body $body `
+  -WebSession $session | ConvertTo-Json -Depth 8
 ```
 
 `/ask` returns `supported`, an `answer`, and verified citations. If the query is below the configured support threshold, it returns a refusal and `closest_sections`. The threshold is based on the current evaluation set and is not a probability or a production-validated confidence score.
@@ -161,16 +180,21 @@ Invoke-RestMethod -Method Post `
 |---|---|
 | `GET /` | Open the library browser |
 | `GET /health` | Check that the service and SQLite connection are available |
+| `POST /api/login`, `POST /api/logout` | Start or end the local signed-cookie session |
 | `GET /documents` | List indexed source metadata |
 | `GET /api/library/tree` | Get the source and section tree |
 | `GET /api/library/chunks/{chunk_id}` | Get one passage with its verified citation |
 | `POST /search` | Return ranked source passages and retrieval diagnostics |
 | `POST /ask` | Return relevant source wording or refuse with closest sections |
+| `GET /evaluation` | Open the evaluation dashboard |
+| `GET /api/evaluation/report` | Read the generated evaluation metrics and question-level results |
 | `GET`, `POST /api/threads` | List or create research threads |
 | `GET`, `PATCH`, `DELETE /api/threads/{thread_id}` | Read, update, or delete a thread |
 | `POST /api/threads/{thread_id}/pins` | Pin a verified passage to a thread |
 | `PATCH`, `DELETE /api/threads/{thread_id}/pins/{chunk_id}` | Update or remove a pinned passage |
 | `GET /threads/{thread_id}/print` | Open the printable research note |
+
+All research, thread, and evaluation API routes require the login cookie. `/health`, `/login`, the login endpoint, static browser assets, and the API schema are available without a session. The local session expires after eight hours.
 
 Search citations use the original filename, one-based physical PDF page numbers, and a verified section or rule label when available. Printed page labels are not used as a substitute for physical PDF pages.
 
@@ -183,10 +207,13 @@ uv run python scripts\validate_gold_set.py
 uv run python scripts\validate_index.py
 uv run python scripts\evaluate_retrieval.py
 uv run python scripts\check_api.py
-uv run ruff check app scripts
+uv run pytest -q
+uv run ruff check app scripts tests
 ```
 
-The latest recorded evaluation is in [`docs/day2-evaluation-report.md`](docs/day2-evaluation-report.md). On the current 40-question set, hybrid retrieval found the expected provision in the top three for 30 of 32 answerable questions (93.8%). Top-one provision accuracy was 59.4%, so users should inspect the cited passage and source. The refusal threshold is calibrated on the same set, not held-out data; it refused five answerable items and accepted one unsupported item during that in-sample check. See the report for definitions, failures, and caveats.
+The latest recorded evaluation is in [`docs/day2-evaluation-report.md`](docs/day2-evaluation-report.md). On the current 40-question set, exact citation accuracy is 56.3% at rank one and 93.8% in the top three. The refusal threshold is calibrated on this same set, not held-out data: 87.5% of unsupported questions were refused and 15.6% of answerable questions were incorrectly refused. These are in-sample diagnostics, not guarantees or calibrated probabilities. Run `uv run python scripts\evaluate_retrieval.py` to refresh the report and dashboard.
+
+The test suite covers legal-aware parsing, citation validation, grounded refusal behavior, login sessions, and request input limits. Run it with `uv run pytest -q`.
 
 Project milestone notes: [Day 2](docs/day2-report.md) · [Day 3](docs/day3-report.md).
 
@@ -194,7 +221,9 @@ Project milestone notes: [Day 2](docs/day2-report.md) · [Day 3](docs/day3-repor
 
 ```text
 app/
-  main.py             FastAPI routes for health, search, and grounded answers
+  main.py             FastAPI routes, app startup, and request schemas
+  auth.py             Local login and signed session-cookie middleware
+  evaluation.py       Evaluation dashboard and report endpoint
   library.py          Library tree, research threads, pins, and print view
   retrieval.py        BM25 + semantic retrieval and rank fusion
   grounding.py        Extractive answers and refusal behavior
@@ -202,13 +231,16 @@ app/
   ingestion.py        PDF page extraction and index persistence
   chunking.py         Section/rule-aware chunking with page lineage
   models.py           SQLAlchemy tables
-  templates/          Library page and printable note
+  templates/          Login, library, evaluation, and printable-note pages
   static/             Browser styles and interactions
 corpus/               Supplied PDFs and supporting structured sources
 docs/                 Requirements, source audit, architecture, reports, and gold set
 scripts/              Ingestion, validation, evaluation, and API-check commands
+tests/                Parser, citation, grounding, login, and validation tests
 storage/              Generated local SQLite index (ignored by Git)
 ```
+
+The generated evaluation JSON is written to `docs/day2-evaluation-report.json` so the dashboard can display the latest run.
 
 ## Scope and limitations
 
@@ -216,7 +248,7 @@ storage/              Generated local SQLite index (ignored by Git)
 - The support threshold was calibrated on that same set. It needs evaluation on new, held-out questions before it can be treated as dependable.
 - `/ask` quotes source sentences; it does not synthesize a legal analysis, resolve conflicting law, or explain how a rule applies to a fact pattern.
 - PDF extraction and section labels have been validated against the supplied files, but legal currency and amendment completeness require separate source review. The supplied IT Act PDF’s version currency is not established.
-- The app has no authentication, multi-user isolation, cloud sync, or production deployment configuration. It is a local single-user prototype.
+- The app has a local single-user login, but no multi-user accounts, roles, cloud sync, rate limiting, or production deployment configuration. Credentials are stored in the Git-ignored `.env` file; do not expose this local prototype directly to the public internet.
 - No OCR pass is included. The current supplied PDFs contain extractable text; a scanned or image-only PDF would need additional processing and review.
 
 ## License and source rights
