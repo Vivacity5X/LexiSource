@@ -340,6 +340,10 @@ The default output is `dist\LexiSource-0.3.0-rc1`. It includes the source, tests
 
 To perform a clean install check, extract or copy the staged folder to a clean Windows directory, open PowerShell there, and follow **Requirements**, **Install and build the local index**, **Configure login**, and **Start the app** above. Confirm that the installer completes, the sign-in page opens, `/health` reports healthy, the library loads, and `/evaluation` shows metrics. The installer creates a fresh `.env` and SQLite index because neither is included in the source bundle.
 
+## Demo video and release download
+
+The versioned release ZIP and demo video are available in the [LexiSource Google Drive folder](https://drive.google.com/drive/folders/1eXESESmzso_YuaDzFLqAVhTyxfq_il-J).
+
 ## Uninstall local generated data
 
 Stop Uvicorn with `Ctrl+C`. If you want to keep local research threads, back up the SQLite file before removing generated files:
