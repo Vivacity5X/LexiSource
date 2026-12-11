@@ -1,6 +1,6 @@
 [project]
-name = "legal-research-assistant"
-version = "0.1.0"
+name = "lexisource"
+version = "0.3.0rc1"
 description = "Local cited legal research prototype for Indian IT and data protection law"
 readme = "README.md"
 authors = [

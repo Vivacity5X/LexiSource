@@ -1,6 +1,6 @@
 # LexiSource
 
-**A local, citation-first research assistant for Indian IT and data protection law.**
+**A local, citation-first research assistant for Indian IT and data protection law. Current candidate: `0.3.0-rc1`.**
 
 LexiSource helps you find relevant passages in a supplied collection of Indian Acts and Rules, inspect the original wording and PDF pages, and keep useful passages together in a printable research thread. It is designed to make source checking easier: each result points back to a passage in an indexed PDF.
 
@@ -83,6 +83,17 @@ The runtime does not require a hosted database, vector database, or generative A
 - [`uv`](https://docs.astral.sh/uv/)
 - Enough disk space for Python dependencies and the local embedding model
 
+### Configure login (optional custom credentials)
+
+The installer generates an admin username, password, and session secret if they are not already configured. To choose your own values before installing, copy the example and edit the `LEXISOURCE_` entries:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Uncomment and set `LEXISOURCE_USERNAME`, a private `LEXISOURCE_PASSWORD` of at least 12 characters, and a random `LEXISOURCE_SESSION_SECRET` of at least 32 characters. The username may contain letters, numbers, `.`, `_`, `@`, and `-`. Leave the example lines commented if you want the installer to generate credentials. The generated password is shown once in the terminal; the signing secret is kept in `.env` and is not printed. Set `LEXISOURCE_COOKIE_SECURE=true` only when using HTTPS. Leave it false for the default local HTTP address.
+
 ### Install and build the local index
 
 Clone the public repository, then move into it:
@@ -100,7 +111,7 @@ From the repository folder, run the installer:
 
 The installer uses `uv` to install dependencies, configures local login credentials, audits the included PDFs, builds the index if the local database is absent, validates the corpus, generates evaluation data, and runs the test and lint checks. If a database already exists, it validates that index and reuses it; if the existing index is invalid, the installer stops instead of overwriting it. Install `uv` first if it is not available in PowerShell. The first ingestion downloads `sentence-transformers/all-MiniLM-L6-v2` if it is not already cached. This can take a while because the Python dependencies and model weights are downloaded.
 
-On first setup, the installer creates a local username and a random password, then prints them in the terminal. Save the password. It is stored in the Git-ignored `.env` file. If credentials were already configured, the installer does not print the existing password. The generated SQLite index is stored at `storage/legal_research.sqlite3` and is also ignored by Git. If you change a source PDF or the chunking logic, back up any research threads first, then rebuild the index with `uv run python scripts\ingest.py` and regenerate evaluation data.
+On first setup, the installer creates a local username and a random password, then prints them in the terminal. Save the password. It is stored in the Git-ignored `.env` file. If credentials were already configured, the installer does not print the existing password. The created SQLite index is stored at `storage/legal_research.sqlite3` and is also ignored by Git. If you change a source PDF or the chunking logic, back up any research threads first, then rebuild the index with `uv run python scripts\ingest.py` and regenerate evaluation data.
 
 ### Start the app
 
@@ -215,7 +226,8 @@ The latest recorded evaluation is in [`docs/day2-evaluation-report.md`](docs/day
 
 The test suite covers legal-aware parsing, citation validation, grounded refusal behavior, login sessions, and request input limits. Run it with `uv run pytest -q`.
 
-Project milestone notes: [Day 2](docs/day2-report.md) · [Day 3](docs/day3-report.md).
+
+See [`CHANGELOG.md`](CHANGELOG.md) for versioned changes.
 
 ## Project layout
 
@@ -237,10 +249,113 @@ corpus/               Supplied PDFs and supporting structured sources
 docs/                 Requirements, source audit, architecture, reports, and gold set
 scripts/              Ingestion, validation, evaluation, and API-check commands
 tests/                Parser, citation, grounding, login, and validation tests
-storage/              Generated local SQLite index (ignored by Git)
+storage/              Created local SQLite index (ignored by Git)
+dist/                 Versioned release staging directory (ignored by Git)
 ```
 
-The generated evaluation JSON is written to `docs/day2-evaluation-report.json` so the dashboard can display the latest run.
+
+## Troubleshooting
+
+### The app stops at startup with “Local login is missing or too weak”
+
+From the project folder, configure the local credentials and start the app again:
+
+```powershell
+uv run python scripts\setup_local_auth.py
+uv run uvicorn app.main:app --reload
+```
+
+Check that `.env` contains a username, a password of at least 12 characters, and a session secret of at least 32 characters. Do not paste the password or session secret into a bug report.
+
+### PowerShell cannot find `uv`
+
+Install [`uv`](https://docs.astral.sh/uv/) and open a new PowerShell window. The installer does not install `uv` itself. Confirm it is available with `uv --version`, then rerun `.install.ps1`.
+
+### PowerShell blocks `install.ps1`
+
+Run the installer with a process-scoped execution-policy override:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+### Login succeeds but protected pages or API requests return 401
+
+Sign in again at `/login`. The local cookie expires after eight hours. Swagger UI requests must be made in the same browser session that has the login cookie. For PowerShell API calls, keep using the same `$session` variable returned by the login example.
+
+### The installer reports that an existing index is invalid
+
+The installer stops instead of replacing an existing database. Back up `storage\legal_research.sqlite3` first. Then rebuild and validate explicitly:
+
+```powershell
+uv run python scripts\ingest.py
+uv run python scripts\validate_index.py
+uv run python scripts\evaluate_retrieval.py
+```
+
+Re-ingestion can change chunk IDs and remove pins to old chunks. Keep a backup of the SQLite database if you need to preserve research threads.
+
+### The embedding model is missing or cannot download
+
+The first ingestion needs access to download `sentence-transformers/all-MiniLM-L6-v2`. Connect to the internet and run `uv run python scripts\ingest.py` again. Search and `/ask` use the cached model and report an error if its weights are unavailable.
+
+### Port 8000 is already in use
+
+Start Uvicorn on another port and use that port in the browser:
+
+```powershell
+uv run uvicorn app.main:app --reload --port 8001
+```
+
+Then open `http://127.0.0.1:8001/`.
+
+### The evaluation screen has no report
+
+Make sure the corpus has been ingested, then regenerate the evaluation file:
+
+```powershell
+uv run python scripts\evaluate_retrieval.py
+```
+
+Refresh `/evaluation` after the command finishes.
+
+### A test or lint check fails
+
+Run the failing command by itself to see its full output:
+
+```powershell
+uv run pytest -q
+uv run ruff check app scripts tests
+```
+
+## Build a versioned release bundle
+
+Build the source staging folder and SHA-256 manifest with:
+
+```powershell
+uv run python scripts\build_release.py
+```
+
+The default output is `dist\LexiSource-0.3.0-rc1`. It includes the source, tests, documentation, and supplied corpus, but excludes `.env`, `.venv`, and the local SQLite database.
+
+To perform a clean install check, extract or copy the staged folder to a clean Windows directory, open PowerShell there, and follow **Requirements**, **Install and build the local index**, **Configure login**, and **Start the app** above. Confirm that the installer completes, the sign-in page opens, `/health` reports healthy, the library loads, and `/evaluation` shows metrics. The installer creates a fresh `.env` and SQLite index because neither is included in the source bundle.
+
+## Uninstall local generated data
+
+Stop Uvicorn with `Ctrl+C`. If you want to keep local research threads, back up the SQLite file before removing generated files:
+
+```powershell
+Copy-Item -LiteralPath .\storage\legal_research.sqlite3 -Destination .\LexiSource-research-backup.sqlite3
+```
+
+Then remove the virtual environment and local database:
+
+```powershell
+Remove-Item -Recurse -Force .\.venv
+Remove-Item -Force .\storage\legal_research.sqlite3
+```
+
+Edit `.env` and remove only the `LEXISOURCE_` entries; it may contain unrelated settings. To uninstall the source itself, remove the project folder after preserving any backup you need. The downloaded embedding model may remain in the user-level Hugging Face cache and is shared with other local projects; leave it there unless you specifically intend to remove shared cached models.
 
 ## Scope and limitations
 
@@ -249,8 +364,7 @@ The generated evaluation JSON is written to `docs/day2-evaluation-report.json` s
 - `/ask` quotes source sentences; it does not synthesize a legal analysis, resolve conflicting law, or explain how a rule applies to a fact pattern.
 - PDF extraction and section labels have been validated against the supplied files, but legal currency and amendment completeness require separate source review. The supplied IT Act PDF’s version currency is not established.
 - The app has a local single-user login, but no multi-user accounts, roles, cloud sync, rate limiting, or production deployment configuration. Credentials are stored in the Git-ignored `.env` file; do not expose this local prototype directly to the public internet.
+- `0.3.0-rc1` is a release candidate.
 - No OCR pass is included. The current supplied PDFs contain extractable text; a scanned or image-only PDF would need additional processing and review.
 
-## License and source rights
-
-No project license is currently included. The supplied legal source files may have their own publication terms; check those terms before redistributing this repository or its corpus.
+## Thank You!!!

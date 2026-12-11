@@ -28,7 +28,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="LexiSource: Cited Legal Research Assistant",
     description="Local retrieval over supplied Indian IT and data protection legal PDFs",
-    version="0.2.0",
+    version="0.3.0rc1",
     lifespan=lifespan,
 )
 mount_library(app)
@@ -68,7 +68,7 @@ class AskRequest(SearchRequest):
 def health_check():
     with engine.connect() as connection:
         connection.exec_driver_sql("SELECT 1")
-    return {"status": "healthy", "application": "LexiSource", "version": "0.2.0"}
+    return {"status": "healthy", "application": "LexiSource", "version": "0.3.0rc1"}
 
 
 @app.get("/documents")

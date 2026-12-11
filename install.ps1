@@ -52,7 +52,7 @@ try {
     uv run ruff check app scripts tests
     if ($LASTEXITCODE -ne 0) { throw "Ruff checks failed with exit code $LASTEXITCODE" }
 
-    Write-Host "Day 4 setup completed. Start the app with: uv run uvicorn app.main:app --reload" -ForegroundColor Green
+    Write-Host "LexiSource setup completed. Start the app with: uv run uvicorn app.main:app --reload" -ForegroundColor Green
     Write-Host "Then open http://127.0.0.1:8000/ and sign in with the configured local credentials."
     if ($SkipEvaluation) { Write-Host "Evaluation was skipped; use uv run python scripts\evaluate_retrieval.py before opening /evaluation." }
 }

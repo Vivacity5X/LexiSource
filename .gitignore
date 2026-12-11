@@ -9,4 +9,5 @@ storage/generated/
 .pytest_cache/
 .ruff_cache/
 .uv-cache/
+dist/
 corpus_preview.txtuv
